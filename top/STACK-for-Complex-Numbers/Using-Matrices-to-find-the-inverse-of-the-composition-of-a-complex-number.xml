@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Using Matrices to find the inverse of the composition of  a complex number</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Suppose \( \displaystyle S(z) = {@sz@}\) and \( \displaystyle T (z) = {@tz@}\). Use matrices to find \( \displaystyle S^{−1}(T (z))\).</p>
+<p> \(\displaystyle S^{-1}(T(z))=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Suppose \( \displaystyle S(z) = {@sz@}\) and \( \displaystyle T (z) = {@tz@}\).</p>
+<p>We represent the linear fractional transformations \(S\) and \(T\) by the matrices:</p>
+<p>\( \displaystyle {@mat_sz@} \quad \text{and} \quad {@mat_tz@},  \) respectively.</p>
+<p></p>
+<p>To find the inverse of the composition \(\displaystyle S^{-1}(T(z))\), we can follow these steps using matrices.</p>
+
+<!---<p>Now, to find \(\displaystyle S^{-1}(z)\), we need to find the inverse of this \(2 \times 2\) matrix. The inverse of a \(2 \times 2\) matrix:</p>
+<p>\(\displaystyle
+\begin{pmatrix}
+a & b \\
+c & d
+\end{pmatrix}
+\) Is given by: \(\displaystyle
+\frac{1}{{ad - bc}} \begin{pmatrix}
+d & -b \\
+-c & a
+\end{pmatrix}
+\)</p>---!>
+
+<p>In our case, we have:</p>
+
+<p>\(\displaystyle S= {@mat_sz@} \) </p>
+
+<!---<p>So, applying the formula for the inverse of a  \(2 \times 2\) matrix, we get:</p>---!>
+
+<p>\( \displaystyle S^{-1}={@s_inv@} \)</p>
+
+<p>Now, let's find \(\displaystyle S^{-1}(T(z))\)</p>
+
+<p>\(\displaystyle T(z) ={@tz@}\)</p>
+
+<p>Again, we can express this as a matrix:</p>
+
+<p>\(\displaystyle T(z) ={@mat_tz@} \)</p>
+
+<p>Now, we'll substitute this expression into \(\displaystyle S^{-1}(T(z)):\)</p>
+
+<p>\( \displaystyle \begin{align}
+S^{-1}(T(z)) &={@mat_sz@} {@mat_tz@}  \\
+         &={@s_inv_t@}
+\end{align}\)</p>
+
+<p>Therefore\(,\)</p>
+<p> \(\qquad \displaystyle S^{-1}(T(z))={@ta@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a1:rand(8)+1;
+b1:rand_with_prohib(-8,8,[0,a1]);
+c1:rand(5)+1;
+d1:rand_with_prohib(-8,8,[0,a1,b1,c1]);
+a2:rand(7)+2;
+b2:rand_with_prohib(-8,8,[0,a1,b1,c1,a2]);
+c2:rand(10)+1;
+d2:rand(7)+2;
+num1:a1*z+b1*%i;
+den1:c1*%i*z+d1*1;
+sz:num1/den1;
+num2:a2*z+b2;
+den2:c2*z+d2;
+tz:num2/den2;
+mat_sz : matrix([a1,b1*%i],[c1*%i,d1]);
+mat_tz : matrix([a2,b2],[c2,d2]); 
+s_inv : invert(mat_sz);
+s_inv_t:simplify(s_inv.mat_tz);
+num:s_inv_t[1][1]*z+s_inv_t[1][2];
+den:s_inv_t[2][1]*z+s_inv_t[2][2];
+sol:num/den;
+ta:ratsimp(sol);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Suppose \( \displaystyle S(z) = {@sz@}\) and \( \displaystyle T (z) = {@tz@}\). Use matrices to find \( \displaystyle S^{−1}(T (z))\).</p>
+<p> \(\displaystyle S^{-1}(T(z))={@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Using Matrices to find the inverse of the composition of  a complex number.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>451442901</deployedseed>
+    <deployedseed>238576183</deployedseed>
+    <deployedseed>919995844</deployedseed>
+    <deployedseed>555134904</deployedseed>
+    <deployedseed>10444577</deployedseed>
+    <deployedseed>211227510</deployedseed>
+    <deployedseed>340538020</deployedseed>
+    <deployedseed>142661689</deployedseed>
+    <deployedseed>386094858</deployedseed>
+    <deployedseed>2078540345</deployedseed>
+    <deployedseed>690849555</deployedseed>
+    <deployedseed>980716827</deployedseed>
+    <deployedseed>22203004</deployedseed>
+    <deployedseed>2118635739</deployedseed>
+    <deployedseed>876266584</deployedseed>
+    <deployedseed>892910832</deployedseed>
+    <deployedseed>1256721295</deployedseed>
+    <deployedseed>1786215170</deployedseed>
+    <deployedseed>1141473476</deployedseed>
+    <deployedseed>1413667731</deployedseed>
+    <deployedseed>831560681</deployedseed>
+    <deployedseed>633620838</deployedseed>
+    <deployedseed>394197429</deployedseed>
+    <deployedseed>92654009</deployedseed>
+    <deployedseed>2054390260</deployedseed>
+    <deployedseed>196757298</deployedseed>
+    <deployedseed>337044083</deployedseed>
+    <deployedseed>364551433</deployedseed>
+    <deployedseed>821226296</deployedseed>
+    <deployedseed>391943747</deployedseed>
+    <deployedseed>1521852549</deployedseed>
+    <deployedseed>1918415640</deployedseed>
+    <deployedseed>663671062</deployedseed>
+    <deployedseed>1151743574</deployedseed>
+    <deployedseed>1442527465</deployedseed>
+    <deployedseed>929912727</deployedseed>
+    <deployedseed>2099195777</deployedseed>
+    <deployedseed>2126448012</deployedseed>
+    <deployedseed>2134532823</deployedseed>
+    <deployedseed>1528421052</deployedseed>
+    <deployedseed>105014180</deployedseed>
+    <deployedseed>1736205952</deployedseed>
+    <deployedseed>1063028971</deployedseed>
+    <deployedseed>2128050635</deployedseed>
+    <deployedseed>951764601</deployedseed>
+    <deployedseed>3231828</deployedseed>
+    <deployedseed>1959324453</deployedseed>
+    <deployedseed>105992501</deployedseed>
+    <deployedseed>1620503354</deployedseed>
+    <deployedseed>30926926</deployedseed>
+    <deployedseed>180265631</deployedseed>
+    <deployedseed>1845282406</deployedseed>
+    <deployedseed>328336098</deployedseed>
+    <deployedseed>13385497</deployedseed>
+    <deployedseed>1901464257</deployedseed>
+    <deployedseed>2032822702</deployedseed>
+    <deployedseed>537925023</deployedseed>
+    <deployedseed>1461933099</deployedseed>
+    <deployedseed>749251237</deployedseed>
+    <deployedseed>1426752214</deployedseed>
+    <deployedseed>198545817</deployedseed>
+    <deployedseed>744273471</deployedseed>
+    <deployedseed>1772992029</deployedseed>
+    <deployedseed>227965847</deployedseed>
+    <deployedseed>1493322777</deployedseed>
+    <deployedseed>1828234495</deployedseed>
+    <deployedseed>759694731</deployedseed>
+    <deployedseed>156844922</deployedseed>
+    <deployedseed>323982277</deployedseed>
+    <deployedseed>1062221971</deployedseed>
+    <deployedseed>1640536916</deployedseed>
+    <deployedseed>646135211</deployedseed>
+    <deployedseed>657936433</deployedseed>
+    <deployedseed>2117024050</deployedseed>
+    <deployedseed>900009986</deployedseed>
+    <deployedseed>999727644</deployedseed>
+    <deployedseed>726780895</deployedseed>
+    <deployedseed>1065727966</deployedseed>
+    <deployedseed>1500943851</deployedseed>
+    <deployedseed>856449695</deployedseed>
+    <deployedseed>179579009</deployedseed>
+    <deployedseed>683956972</deployedseed>
+    <deployedseed>175067985</deployedseed>
+    <deployedseed>1211716805</deployedseed>
+    <deployedseed>1632093911</deployedseed>
+    <deployedseed>210794058</deployedseed>
+    <deployedseed>387225511</deployedseed>
+    <deployedseed>707177786</deployedseed>
+    <deployedseed>827344656</deployedseed>
+    <deployedseed>7544019</deployedseed>
+    <deployedseed>126387198</deployedseed>
+    <deployedseed>1840416143</deployedseed>
+    <deployedseed>1891799994</deployedseed>
+    <deployedseed>1368836392</deployedseed>
+    <deployedseed>1915963</deployedseed>
+    <deployedseed>1159790172</deployedseed>
+    <deployedseed>588525479</deployedseed>
+    <deployedseed>1911034285</deployedseed>
+    <deployedseed>786881689</deployedseed>
+    <deployedseed>410728868</deployedseed>
+    <deployedseed>279037187</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

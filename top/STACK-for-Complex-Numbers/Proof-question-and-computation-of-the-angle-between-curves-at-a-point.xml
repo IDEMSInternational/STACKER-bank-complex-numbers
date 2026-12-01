@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Proof question and computation of the angle between curves at a point.</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>This problem concerns determining the angle between two curves \( C_{1}\) and \(C_{2}\) at a point where one (or both) of the curves has a zero tangent vector</p>
+<p> <h4>(a) </h4> Assume that two curves \(C_{1}\) and \(C_{2}\) are parametrized by \(z_{1}(t)\) and \(z_{2}(t)\), respectively, and that the curves intersect at \(z_{1}(t_{0}) = z_{2}(t_{0}) = z_{0} \). </p>
+<p>Assume further that both \( z_{1}\) and \(z_{2}\) are differentiable functions of \(t\), and let \(z_{1}'=z_{1}(t_{0}) \) and \(z_{2} = z_{2}(t_{0}) \).</p>
+<p> Explain why \(arg (z_{2}') − arg (z_{1}') \) does not represent the angle between \(C_{1}\) and \(C_{2}\) if either \(z_{1} \) or \(z_{2}\) is zero.</p>
+<h2>Proof</h2>
+<ol>
+<li> The function arg(z) is {@l1@} at z=0. </li>
+<li>So \(arg(z_{2}') - arg(z_{1}')\) {@l2@} the angle between the two curves, if either \( z_{1}'\) or \(z_{2}'\) is zero.</li>
+<li>Consider the case when both \( z_{1}'\) and \(z_{2}'\) are zero. In this case, both \( arg(z_{1}') \) and \( arg(z_{2}')\) are {@l3@}.</li>
+<li> Hence, when both \( z_{1}'\) and \(z_{2}'\) are zero, the difference of their argument is also {@l4@}.</li>
+</ol>
+</p>
+<br>Is this proof correct? If yes, enter 0 below. If not, enter the number of the step containing a flawed argument. [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<br>Type in the following blank the correct answer that you think, otherwise you write <code>the proof is correct</code> [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+</li>
+<p> <h4>(b) </h4> Explain why \( \lim_{t \rightarrow t_{0}} \left[ arg (z_{2}(t) − z_{0}) \right] - \lim_{t \rightarrow t_{0}} \left[ arg (z_{1}(t) − z_{0}) \right] \) does represent the angle between \(C_{1}\) and \( C_{2} \) regardless of whether \(\displaystyle z_{1}' \) or  \(\displaystyle z_{2}' \) is zero.</p>
+<h2>Justification</h2>
+</p> Taking the limit works in either case because if \(z_{1}'(t) = 0 \) then \(z_{1}(t)\) is a [[input:ans5]] [[validation:ans5]] so that its derivative is zero, then [[input:ans6]] [[validation:ans6]] [[feedback:prtA]].</p>
+
+<p> <h4>(c) </h4> </i>Use part (b) to determine the angle \(\theta \) between the curves parametrized by  \(\displaystyle z_{1}(t) = {@z1@}\) and \(\displaystyle z_{2}(t) = {@z2@} \), \( −1 ≤ t ≤ 1\), at \(z_{0} = 0 \). 
+<br> \(\theta = \) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+ <br> Does this computation match your intuition?  [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>This problem concerns determining the angle between two curves \( C_{1}\) and \(C_{2}\) at a point where one (or both) of the curves has a zero tangent vector</p>
+<p><h4>(a) </h4> Assume that two curves \(C_{1}\) and \(C_{2}\) are parametrized by \(z_{1}(t)\) and \(z_{2}(t)\), respectively, and that the curves intersect at \(z_{1}(t_{0}) = z_{2}(t_{0}) = z_{0} \). </p>
+<p>Assume further that both \( z_{1}\) and \(z_{2}\) are differentiable functions of \(t\), and let \(z_{1}'=z_{1}(t_{0}) \) and \(z_{2} = z_{2}(t_{0}) \).</p>
+<h2>Proof</h2>
+<p> The function arg(z) is not defined at z=0. So \(arg(z_{2}') - arg(z_{1}')\), does not represent the angle between the two curves, if either \( z_{1}'\) or \(z_{2}'\) is zero.</p>
+<p>Consider the case when both \( z_{1}'\) and \(z_{2}'\) are zero. In this case, both \( arg(z_{1}') \) and \( arg(z_{2}')\) are undefined. Hence, their difference is also not defined.</p>
+
+<p> <h4>(b) </h4> Explain why \( \lim_{t \rightarrow t_{0}} \left[ arg (z_{2}(t) − z_{0}) \right] - \lim_{t \rightarrow t_{0}} \left[ arg (z_{1}(t) − z_{0}) \right] \) does represent the angle between \(C_{1}\) and \( C_{2} \) regardless of whether \(\displaystyle z_{1}'(t_{0}) = \ \) or  \(\displaystyle z_{2}' \) is zero</p>
+<p>If we consider the case \(\displaystyle z_{1}'=0 \), we have  \(z_{1}(t) \) is a constant so that its derivative is zero, then the limit will exist and will be zero. Similarly for the case \(\displaystyle z_{2}'=0 \).</p>
+<p>Hence \( \lim_{t \rightarrow t_{0}} \left[ arg (z_{2}(t) − z_{0}) \right] - \lim_{t \rightarrow t_{0}} \left[ arg (z_{1}(t) − z_{0}) \right] \) is well defined, and  does represent the angle between \(C_{1}\) and \( C_{2} \).</p>
+
+<p><h4>(c) </h4> Use part (b) to determine the angle \(\theta \) between the curves parametrized by  \(\displaystyle z_{1}(t) = {@z1@}\) and \(\displaystyle z_{2}(t) = {@z2@} \), \( −1 ≤ t ≤ 1\), at \(z_{0} = 0 \). 
+<br>Recall that if \( z = {@x+%i*y@}\), then \(Arg(z)=arctan({@y/z@} )\).  We also observe that \(z_{0} = 0 =z_{1}(0) = z_{2}(0) \). So \(t_{0} = 0\)
+<br> Since \( z_{1} = {@z1@}\), and applying the formula of principal argument (i.e. Arg(z)) to the part b), we get;
+<br> \( \begin{align}
+\displaystyle   \lim_{t \rightarrow t_{0}}  \left[ arg (z_{1}(t) − z_{0}) \right] & = \lim_{t \rightarrow 0} \left( Arg (z_{1}(t))  + {@2*k*%pi@} \right), \qquad (k \in \mathbb{R} ) \\
+& =  \lim_{t \rightarrow 0}  \left( arctan({@imagpart(z1)/realpart(z1)@})  + {@2*k*%pi@} \right) \;\text{ (by using definition of Arg (z)) } \\
+& = {@lim_z1@}+ {@2*k*%pi@} 
+\end{align} \)
+<br> Similarly, \( z_{2} = {@z2@}\), then;
+<br> \( \begin{align}
+\displaystyle   \lim_{t \rightarrow t_{0}}  \left[ arg (z_{2}(t) − z_{0}) \right] & = \lim_{t \rightarrow 0} \left( Arg (z_{2}(t))  + {@2*k*%pi@} \right), \qquad (k \in \mathbb{R} ) \\
+& =  \lim_{t \rightarrow 0}  \left( arctan({@imagpart(z2)/realpart(z2)@})  + {@2*k*%pi@} \right) \;\text{ (by using definition of Arg (z)) } \\
+& = {@lim_z2@}+ {@2*k*%pi@} 
+\end{align} \)
+<br> Therefore, using part b),
+<br> \( \begin{align}
+\displaystyle \theta & = \lim_{t \rightarrow 0} \left( Arg (z_{2}(t))  + {@2*k*%pi@} \right) - \lim_{t \rightarrow 0} \left( Arg (z_{1}(t))  + {@2*k*%pi@} \right)\\
+& = {@lim_z1+lim_z2@} 
+\end{align} \)
+ <br> Does this computation match your intuition?  Of course yes, these curves intersect at the point  \(z_{0}=z_{1}(0)=z_{2}(0) \). The tangent vectors
+at \(z_0\) are \( \displaystyle z_{1}' = z_{1}'  (0) = {@dif_z1@} \)  and  \(\displaystyle z_{2}' = z_{2}'  (0) = {@dif_z2@} \)
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[count: rand(5);
+/*Misinformation or not along line 1*/
+l1: if count=1 then "defined" else "not defined"; 
+l2: if count=2 then "represents" else "does not represent"; 
+
+
+/*Misinformation or not along line 2*/
+l3: if count=3 then "defined" else "undefined"; 
+l4: if count=4 then "defined" else "not defined"; 
+
+
+
+/*Type in the blanks fill the correct answer*/
+cor_resp: if count=1 then "not defined" else (if count=2 then "does not represent" else (if count=3 then "undefined" else (if count=4 then "not defined" else "the proof is correct")));
+
+/*Part (b)*/
+ta5: "constant";
+ta6: random_permutation([["the limit will exist and will be zero", true],["the limit will exist and will be nonzero", false], ["the limit will not exist and will be zero", false], ["the limit will not exist and will be nonzero", false]]);
+
+/*Part c*/
+a: rand_with_prohib(-5,5,[0]);
+b:rand_with_prohib(-5,5,[0]);
+n: rand_with_step(2,5,1);
+z1: a*t+b*%i*t^n;
+z2: rand([a*t^2+%i*a*t^2, b*t^2+%i*b*sqrt(3)*t^2,sqrt(3)*t^2+%i*3*t^2,t^2+%i*(1/sqrt(3))*t^2,a*t^2+%i*(1/sqrt(3))*a*t^2]);
+
+Arg_z1: atan(imagpart(z1)/realpart(z1));
+Arg_z2: atan(imagpart(z2)/realpart(z2));
+
+lim_z1: limit(Arg_z1,t,0);
+lim_z2: limit(Arg_z2,t,0);
+Arg_z: lim_z1+lim_z2;
+
+ta4: random_permutation([["Yes", true],["No", false]]);
+/*Worked solution*/
+dif_z1: at(diff(z1),[t=0])/del(t);
+dif_z2: at(diff(z2),[t=0])/del(t);
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Enter the number of the step containing a flawed argument. {@count@}</p>
+<p>\( \theta = {@Arg_z@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Motognon Wastalas</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description"> This question requires the student to analyze the correctness of a proof regarding the angle determination between two curves when one or both curves have zero tangent vectors, and to explain why taking the limit of arguments represents the angle between the curves.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>count</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>string</type>
+      <tans>cor_resp</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>Arg_z</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>radio</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>string</type>
+      <tans>ta5</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>dropdown</type>
+      <tans>ta6</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1: Check correct answer*/
+
+/*node 2: Give the feedback corresponding to the step 1*/
+feed_back1: is(count=1 and ans1 # 1);
+
+/*node 3: Give the feedback corresponding to the step 2*/
+feed_back2: is(count=2 and ans1 # 2);
+
+/*node 4: Give the feedback corresponding to the step 3*/
+feed_back3: is(count=3 and ans1 # 3);
+
+/*node 4: Give the feedback corresponding to the step 3*/
+feed_back4: is(count=4 and ans1 # 4);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>count</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check feedback for the step 1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>feed_back1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[The correct answer is 1. Because using "defined" is wrong, it should be "not defined".]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check feedback for the step 2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>feed_back2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[The correct answer is 2. The display "represents" is wrong, it should "does not represent".]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check feedback for the step 3</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>feed_back3</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[The correct answer is 3. Because using "defined" is wrong, it should be "undefined".]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Check feedback for the step 4</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>feed_back4</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[The correct answer is 4. Because using "defined" is wrong, it should be "not defined".]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*Node 2*/
+alt_l3: if count=3 then "not defined";
+
+/*Node 3*/
+alt_l4: if count=4 then "undefined";
+
+/*Node 4*/
+alt_l1: if count=1 then "undefined";]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>StringSloppy</answertest>
+        <sans>ans2</sans>
+        <tans>cor_resp</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check student input alternatively. </description>
+        <answertest>StringSloppy</answertest>
+        <sans>ans2</sans>
+        <tans>alt_l3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check student input alternatively. </description>
+        <answertest>StringSloppy</answertest>
+        <sans>an2</sans>
+        <tans>alt_l4</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check student input alternatively. </description>
+        <answertest>StringSloppy</answertest>
+        <sans>ans2</sans>
+        <tans>alt_l1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>Arg_z</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check student input</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>StringSloppy</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>mcq_correct(ta6)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>629224904</deployedseed>
+    <deployedseed>150669404</deployedseed>
+    <deployedseed>2116872642</deployedseed>
+    <deployedseed>1890061732</deployedseed>
+    <deployedseed>164594422</deployedseed>
+    <deployedseed>193498604</deployedseed>
+    <deployedseed>1972159856</deployedseed>
+    <deployedseed>1459499297</deployedseed>
+    <deployedseed>1843810473</deployedseed>
+    <deployedseed>1578163222</deployedseed>
+    <deployedseed>1863239830</deployedseed>
+    <deployedseed>769830330</deployedseed>
+    <deployedseed>1532017735</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>count</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>cor_resp</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>Arg_z</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>first(mcq_correct(ta6))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtA</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtA-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

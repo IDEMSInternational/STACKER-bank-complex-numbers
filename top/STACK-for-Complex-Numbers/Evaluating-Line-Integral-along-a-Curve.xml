@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Evaluating Line Integral along a Curve</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p></p><p>Evaluate the integral \(\displaystyle \int_{C}({@ab@}z+{@ac@}\bar{z}+{@cc@})\;dz\) where \(C\) is the curve given by \(\displaystyle x(t)={@xt@}\) and \(\displaystyle y(t)={@yt@}\) with \({@ll@}\leq t\leq{@ul@}\).</p><p>First you want to express your integral in the form \[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt\] using the parameterization of the curve. Here&nbsp;</p><p>\(f(z(t))\) =&nbsp; [[input:ans1]]&nbsp;[[validation:ans1]][[feedback:prt1]]</p><p>&nbsp;and&nbsp;</p><p>\(\displaystyle z'(t)\) =&nbsp; [[input:ans2]] [[validation:ans2]][[feedback:prt2]].</p><p>Now&nbsp;</p><p>\(\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt\) =&nbsp;&nbsp;[[input:ans3]] [[validation:ans3]]&nbsp;[[feedback:prt3]]</p><br><p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution.</h3></p><p>To evaluate&nbsp; the integral \[\displaystyle \int_{C}({@ab@}z+{@ac@}\bar{z}+{@cc@})\;dz\] where \(C\) is the curve given by \(\displaystyle x(t)={@xt@}\) and \(\displaystyle y(t)={@yt@}\) with \(\displaystyle {@ll@}\leq t\leq{@ul@}\), we first express the integral in the form&nbsp;</p><p>\[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt\] using the parameterization of the curve. Here&nbsp;</p><p>\(\displaystyle f(z(t)) = {@f_zt@}\) and \(z\displaystyle (t)={@zt@}\) from which \(\displaystyle z'(t) = {@dzt@}\). Substituting into our integral, we obtain&nbsp;</p><p>\[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt =&nbsp;\int_{{@ll@}}^{{@ul@}}({@integrant@})\;dt&nbsp; = {@ta3@} \]</p><br><p></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* construction of a random quadratic polynomial*/
+i: %i;
+aa: rand_with_step(-1,1,1)
+ab: rand_with_prohib(-5,5,[0]);
+ac: rand(7)+1;
+ad: 1+rand(5);
+cc: ad+i*aa;
+zz: x+i*y;
+cz: x-i*y
+f(x,y):=simplify(ab*zz+ac*cz+cc);
+
+/* parametric construction of the curve of integration x(t) and y(t)*/
+xt: ac*t+aa;
+yt: ab* t^2;
+zt: xt+i*yt;
+dzt: diff(zt,t);
+
+f_zt: simplify(expand(f(xt, yt)));
+integrant: simplify(expand(f_zt*dzt));
+
+/*limits of integration*/
+ll: rand_with_step(-2,2,1);
+ul: ll+1+rand(3);
+
+ta1: f_zt;
+ta2: dzt;
+ta3: simplify(integrate(integrant, t, ll, ul));</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Evaluation of the integral of {@f(x,y)@} with respect to z.</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo.</p>
+<p id="concept"></p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">This question involves evaluating a line integral along a given curve. Students are asked to express the integral in a specific form using the parameterization of the curve and then evaluate it accordingly.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check that you have made the correct substitutions within \(f(z)={@f(x,y)@}\). Recall that \(z=x+i y\) and \(x={@xt@}\) and \(y={@yt@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Recall that \(z=x+i y\) so that \(z(t) =&nbsp; {@xt@}+i {@yt@}\). Now taking the derivative with respect to \(t\) we obtain \(z'(t)={@dzt@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*evaluating student integral using student answer*/
+s_integrant: ans1*ans2;
+s_integral: simplify(integrate(s_integrant, t, ll, ul));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>evaluating student integral using student answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the integrand is incorrect, but integral is evaluated correctly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>s_integral</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your integrand is incorrect, but you evaluated the integral correctly. So you get some points!<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You incorrectly evaluated your integral. Check your steps again!<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>s_integral</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p><p>The value of your integral matches&nbsp;\[\int_{C}({@f(x,y)@})\;dz = {@ta3@}\], but does not match&nbsp;</p><p>\[\int_{{@ll@}}^{{@ul@}}({@s_integrant@})\;dt = {@s_integral@} .\]</p><br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1088663283</deployedseed>
+    <deployedseed>2021522449</deployedseed>
+    <deployedseed>1976402924</deployedseed>
+    <deployedseed>975717319</deployedseed>
+    <deployedseed>1935161525</deployedseed>
+    <deployedseed>959175767</deployedseed>
+    <deployedseed>718934673</deployedseed>
+    <deployedseed>2072799452</deployedseed>
+    <deployedseed>671151761</deployedseed>
+    <deployedseed>318463966</deployedseed>
+    <deployedseed>179636082</deployedseed>
+    <deployedseed>357267808</deployedseed>
+    <deployedseed>1795887130</deployedseed>
+    <deployedseed>1619882738</deployedseed>
+    <deployedseed>338817056</deployedseed>
+    <deployedseed>437617857</deployedseed>
+    <deployedseed>1532654606</deployedseed>
+    <deployedseed>809501184</deployedseed>
+    <deployedseed>640952727</deployedseed>
+    <deployedseed>1243285191</deployedseed>
+    <deployedseed>1660048116</deployedseed>
+    <deployedseed>1432868692</deployedseed>
+    <deployedseed>1105464054</deployedseed>
+    <deployedseed>1455283483</deployedseed>
+    <deployedseed>1098294439</deployedseed>
+    <deployedseed>1147154142</deployedseed>
+    <deployedseed>1249357287</deployedseed>
+    <deployedseed>2012644975</deployedseed>
+    <deployedseed>524486357</deployedseed>
+    <deployedseed>412348926</deployedseed>
+    <deployedseed>2005354729</deployedseed>
+    <deployedseed>1481215095</deployedseed>
+    <deployedseed>1494870434</deployedseed>
+    <deployedseed>1596392756</deployedseed>
+    <deployedseed>1839819807</deployedseed>
+    <deployedseed>1601014842</deployedseed>
+    <deployedseed>774222680</deployedseed>
+    <deployedseed>1982255949</deployedseed>
+    <deployedseed>2095244309</deployedseed>
+    <deployedseed>58424141</deployedseed>
+    <deployedseed>329436192</deployedseed>
+    <deployedseed>448011014</deployedseed>
+    <deployedseed>92393246</deployedseed>
+    <deployedseed>1744311009</deployedseed>
+    <deployedseed>1146168444</deployedseed>
+    <deployedseed>1808806606</deployedseed>
+    <deployedseed>1875625913</deployedseed>
+    <deployedseed>691209747</deployedseed>
+    <deployedseed>369513322</deployedseed>
+    <deployedseed>119883865</deployedseed>
+    <deployedseed>917716220</deployedseed>
+    <deployedseed>1340878162</deployedseed>
+    <deployedseed>1330381669</deployedseed>
+    <deployedseed>1728294143</deployedseed>
+    <deployedseed>422182846</deployedseed>
+    <deployedseed>2000708956</deployedseed>
+    <deployedseed>1217965168</deployedseed>
+    <deployedseed>1865583655</deployedseed>
+    <deployedseed>1559002395</deployedseed>
+    <deployedseed>1656189367</deployedseed>
+    <deployedseed>1082433129</deployedseed>
+    <deployedseed>605639855</deployedseed>
+    <deployedseed>2074396896</deployedseed>
+    <deployedseed>505613935</deployedseed>
+    <deployedseed>609965341</deployedseed>
+    <deployedseed>1045465880</deployedseed>
+    <deployedseed>1418150441</deployedseed>
+    <deployedseed>2015995995</deployedseed>
+    <deployedseed>1812695257</deployedseed>
+    <deployedseed>1474595229</deployedseed>
+    <deployedseed>141322058</deployedseed>
+    <deployedseed>222399615</deployedseed>
+    <deployedseed>1095579996</deployedseed>
+    <deployedseed>191485183</deployedseed>
+    <deployedseed>1343768711</deployedseed>
+    <deployedseed>1510256925</deployedseed>
+    <deployedseed>1139313722</deployedseed>
+    <deployedseed>439598150</deployedseed>
+    <deployedseed>359441107</deployedseed>
+    <deployedseed>1254095877</deployedseed>
+    <deployedseed>533203650</deployedseed>
+    <deployedseed>1888961429</deployedseed>
+    <deployedseed>127158705</deployedseed>
+    <deployedseed>674764820</deployedseed>
+    <deployedseed>342055851</deployedseed>
+    <deployedseed>1485128762</deployedseed>
+    <deployedseed>1829447673</deployedseed>
+    <deployedseed>1049234797</deployedseed>
+    <deployedseed>1039853290</deployedseed>
+    <deployedseed>949069777</deployedseed>
+    <deployedseed>193031303</deployedseed>
+    <deployedseed>1787213500</deployedseed>
+    <deployedseed>1439664309</deployedseed>
+    <deployedseed>1486071394</deployedseed>
+    <deployedseed>1658863544</deployedseed>
+    <deployedseed>1130691404</deployedseed>
+    <deployedseed>1261640414</deployedseed>
+    <deployedseed>155318081</deployedseed>
+    <deployedseed>535483888</deployedseed>
+    <deployedseed>1469308492</deployedseed>
+  </question>
+</quiz>

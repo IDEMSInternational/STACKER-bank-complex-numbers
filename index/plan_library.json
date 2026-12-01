@@ -1,0 +1,1252 @@
+[
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions-2",
+  "title": "Analyzing Liouville's Theorem and Analytic Functions",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions-2.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to understand and apply Liouville's Theorem, which states that certain conditions on an entire function imply that it is a polynomial of limited degree. The student is also asked to assess various properties of different functions in relation to the theorem and identify which steps in the proof might fail for specific cases.\nMARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions-2.xml (not stated)\nPARAMETER ta2 | random_permutation([[\"it is not a polynomial\", false],[ \"it is a polynomial of degree 0\", true],[ \"it is a constant function\", true],[\"it is not entire\", false],[\"it is not analytic\", false]])\nPARAMETER ta3 | random_permutation([[\"it is not polynomial\", false],[ \"it is not bounded\", true],[ \"it is continuous in the complex plane\", false],[\"it is bounded in the complex plane\", false],[\"rational functions are examples\", true]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | 6\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX ans10 | boolean\nPART 2 ACCEPT ans10 | the right option\nPART 2 BOX ans11 | boolean\nPART 2 ACCEPT ans11 | the right option\nPART 2 BOX ans12 | boolean\nPART 2 ACCEPT ans12 | the right option\nPART 3 BOX ans13 | boolean\nPART 3 ACCEPT ans13 | the right option\nPART 3 BOX ans14 | boolean\nPART 3 ACCEPT ans14 | the right option\nPART 3 BOX ans15 | boolean\nPART 3 ACCEPT ans15 | the right option\nPART 4 BOX ans16 | boolean\nPART 4 ACCEPT ans16 | the right option\nPART 4 BOX ans17 | boolean\nPART 4 ACCEPT ans17 | the right option\nPART 4 BOX ans18 | boolean\nPART 4 ACCEPT ans18 | the right option\nPART 5 BOX | boolean\nPART 5 ACCEPT | the right option\nPART 6 BOX | checkbox\nPART 6 ACCEPT | the right option\nPART 7 BOX ans20 | boolean\nPART 7 ACCEPT ans20 | the right option\nPART 7 BOX ans21 | boolean\nPART 7 ACCEPT ans21 | the right option\nPART 7 FOLLOWS | part 5\nPART 8 BOX ans22 | boolean\nPART 8 ACCEPT ans22 | the right option\nPART 8 BOX ans23 | boolean\nPART 8 ACCEPT ans23 | the right option\nPART 8 BOX ans24 | boolean\nPART 8 ACCEPT ans24 | the right option\nPART 9 BOX ans25 | boolean\nPART 9 ACCEPT ans25 | the right option\nPART 9 BOX ans26 | boolean\nPART 9 ACCEPT ans26 | the right option\nPART 9 BOX ans27 | boolean\nPART 9 ACCEPT ans27 | the right option\nPART 10 BOX | algebraic\nPART 10 ANSWER | 3\nPART 10 ACCEPT | any equivalent form\nPART 11 BOX | checkbox\nPART 11 ACCEPT | the right option\nPART 12 BOX ans4 | boolean\nPART 12 ACCEPT ans4 | the right option\nPART 12 BOX ans5 | boolean\nPART 12 ACCEPT ans5 | the right option\nPART 12 BOX ans6 | boolean\nPART 12 ACCEPT ans6 | the right option\nPART 13 BOX ans7 | boolean\nPART 13 ACCEPT ans7 | the right option\nPART 13 BOX ans8 | boolean\nPART 13 ACCEPT ans8 | the right option\nPART 13 BOX ans9 | boolean\nPART 13 ACCEPT ans9 | the right option",
+  "words": false,
+  "description": "(Liouville's Theorem) Suppose f is an entire function such that |f(z)| \\leq |z|^{n}M for |z| suffici…",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:boolean",
+   "input:checkbox",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:28"
+  ],
+  "plan": "GOAL: The student classifies functions as analytic, entire and of polynomial growth, and finds which step of the proof that an entire function with |f(z)| ≤ M|z|^n is a polynomial of degree at most n needs each hypothesis.\nDESCRIPTION: The student reads the generalised Liouville theorem and a six-step proof. Part a: a tick-box list of five statements about an f that is analytic but not entire (\"it is not bounded\", \"rational functions are examples\", \"it is not polynomial\", \"it is continuous in the complex plane\", \"it is bounded in the complex plane\"). Part b: a table of the same eight functions as the bounded version (sin z, 1/(z-k) on two domains, |z|, a cubic, e^(1/z), 1, e^(iz) on R) with three true/false drop-downs each: analytic, entire, satisfies |f(z)| ≤ |z|^n M for large |z|. Later parts (partly cut from the text shown) appear to ask, as typed numbers, which step fails when f is not entire and which fails without the growth bound, and, as tick boxes, what replacing the bound by |f(z)| ≤ M says about f.\nSTRUCTURE: All parts are shown together and marked separately: one tree per tick-box part, one per table row (eight), one per step-number part. No part depends on another.\nRANDOMIZATION: Only the order of the options in the two tick-box parts is shuffled (`ta2`, `ta3`); everything else is fixed. The question note says there is no randomization, which holds apart from that shuffle.\nANSWER TESTS: Part a: \"it is not bounded\" and \"rational functions are examples\". Constant-bound part: \"it is a polynomial of degree 0\" and \"it is a constant function\". Table rows, all three right together: sin z (analytic, entire, no growth bound); 1/(z-k) on C minus {k} (analytic, bound holds); 1/(z-k) off the disc (analytic, bound holds); |z| (bound only); the cubic, 1 (all three); e^(1/z) and e^(iz) on R (analytic, bound holds, not entire). Step numbers 6 (not entire) and 3 (no growth bound), by algebraic equivalence.\nFEEDBACK: No specific mistakes; each tree gives 1 or 0 with the default message. A worked solution goes through each table row and the proof steps; penalty 0.1.\nKEYWORDS: analytic and entire functions; growth bounds at infinity; generalised Liouville theorem; Cauchy's integral formula for derivatives; polynomials and degree, Liouville theorem, polynomial growth, entire function, analytic, polynomial degree, constant function, proof, Cauchy integral formula\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions-2",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions",
+  "title": "Analyzing Liouville's Theorem and Analytic Functions",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to understand and apply Liouville's Theorem, which states that certain conditions on an entire function imply that it is a polynomial of limited degree. The student is also asked to assess various properties of different functions in relation to the theorem and identify which steps in the proof might fail for specific cases.\nMARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions.xml (not stated)\nPARAMETER ta3 | random_permutation([[\"it is a rational function\", false],[ \"it is bounded\", false],[ \"it is continuous\", true],[\"its domain is not the entire complex plane\", true],[\"it is non-constant\", false]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | 6\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX ans10 | boolean\nPART 2 ACCEPT ans10 | the right option\nPART 2 BOX ans11 | boolean\nPART 2 ACCEPT ans11 | the right option\nPART 2 BOX ans12 | boolean\nPART 2 ACCEPT ans12 | the right option\nPART 3 BOX ans13 | boolean\nPART 3 ACCEPT ans13 | the right option\nPART 3 BOX ans14 | boolean\nPART 3 ACCEPT ans14 | the right option\nPART 3 BOX ans15 | boolean\nPART 3 ACCEPT ans15 | the right option\nPART 4 BOX ans16 | boolean\nPART 4 ACCEPT ans16 | the right option\nPART 4 BOX ans17 | boolean\nPART 4 ACCEPT ans17 | the right option\nPART 4 BOX ans18 | boolean\nPART 4 ACCEPT ans18 | the right option\nPART 5 BOX | boolean\nPART 5 ACCEPT | the right option\nPART 6 BOX | algebraic\nPART 6 ANSWER | 1\nPART 6 ACCEPT | any equivalent form\nPART 7 BOX ans20 | boolean\nPART 7 ACCEPT ans20 | the right option\nPART 7 BOX ans21 | boolean\nPART 7 ACCEPT ans21 | the right option\nPART 7 FOLLOWS | part 5\nPART 8 BOX ans22 | boolean\nPART 8 ACCEPT ans22 | the right option\nPART 8 BOX ans23 | boolean\nPART 8 ACCEPT ans23 | the right option\nPART 8 BOX ans24 | boolean\nPART 8 ACCEPT ans24 | the right option\nPART 9 BOX ans25 | boolean\nPART 9 ACCEPT ans25 | the right option\nPART 9 BOX ans26 | boolean\nPART 9 ACCEPT ans26 | the right option\nPART 9 BOX ans27 | boolean\nPART 9 ACCEPT ans27 | the right option\nPART 10 BOX | algebraic\nPART 10 ANSWER | 3\nPART 10 ACCEPT | any equivalent form\nPART 11 BOX | checkbox\nPART 11 ACCEPT | the right option\nPART 12 BOX ans4 | boolean\nPART 12 ACCEPT ans4 | the right option\nPART 12 BOX ans5 | boolean\nPART 12 ACCEPT ans5 | the right option\nPART 12 BOX ans6 | boolean\nPART 12 ACCEPT ans6 | the right option\nPART 13 BOX ans7 | boolean\nPART 13 ACCEPT ans7 | the right option\nPART 13 BOX ans8 | boolean\nPART 13 ACCEPT ans8 | the right option\nPART 13 BOX ans9 | boolean\nPART 13 ACCEPT ans9 | the right option",
+  "words": false,
+  "description": "(Liouville's Theorem) Suppose f is an entire function that is bounded by some constant M > 0 such th…",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:boolean",
+   "input:checkbox",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:28"
+  ],
+  "plan": "GOAL: The student classifies functions as analytic, entire and bounded, and finds which step of the proof of Liouville's theorem (a bounded entire function is constant) breaks when one hypothesis is dropped.\nDESCRIPTION: The student reads Liouville's theorem and a six-step proof (Cauchy's integral formula for derivatives, triangle inequality, the bound |f| ≤ M, pulling constants out, the arc length 2πr, letting r → ∞). Part a: a tick-box list of five statements about an f that is analytic but not entire (\"it is continuous\", \"its domain is not the entire complex plane\", \"it is bounded\", \"it is a rational function\", \"it is non-constant\"); tick all that must be true. Part b: a table of eight functions (sin z on C; 1/(z-k) on C minus {k}; 1/(z-k) with the disc |z-k| < 1 removed; |z| on C; z^3-4z^2+3z-1; e^(1/z) on C minus {0}; the constant 1; e^(iz) for real z), each with three true/false drop-downs: analytic, entire, bounded. Parts c, d, e: type the number of the proof step that fails when f is bounded but not analytic, analytic and bounded but not entire, and entire but not bounded.\nSTRUCTURE: All parts are shown together and marked separately: one tree for part a, one per table row (eight), and one for each of c, d, e. No part is marked from another's answer.\nRANDOMIZATION: Only the order of the five statements in part a is shuffled (`ta3`); the functions and answers are fixed.\nANSWER TESTS: Part a: exactly the two true statements, \"it is continuous\" and \"its domain is not the entire complex plane\". Part b: each row is right only if all three drop-downs match: sin z (analytic, entire, not bounded); 1/(z-k) on C minus {k} (analytic only); 1/(z-k) off the disc (analytic, bounded, not entire); |z| (none); the cubic (analytic, entire, not bounded); e^(1/z) (analytic only); 1 (all three); e^(iz) on R (analytic, bounded, not entire). Part c: 1; part d: 6; part e: 3, each by algebraic equivalence.\nFEEDBACK: No specific mistakes are recognised; each tree gives 1 or 0. The trees for part a and the first three table rows are set quiet, so they show no correct/incorrect message. A worked solution explains each statement in a, each row of b, and why steps 1, 6 and 3 fail; penalty 0.1 per retry.\nKEYWORDS: analytic and entire functions; bounded functions; singularities; Liouville's theorem; Cauchy's integral formula for derivatives; estimating contour integrals, Liouville theorem, entire function, analytic, bounded, constant function, proof, Cauchy integral formula, singularity, property table\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Analytic-Functions",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Function-Properties",
+  "title": "Analyzing Liouville's Theorem and Function Properties",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Function-Properties.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to understand Liouville's Theorem, apply it to analytic functions, and identify the implications of variations in function properties, providing insights into the behavior of entire functions under different conditions.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Function-Properties.xml (not stated)\nPARAMETER ta2 | random_permutation([[\"it is not a polynomial\", false],[ \"it is a polynomial of degree 0\", true],[ \"it is a constant function\", true],[\"it is not entire\", false],[\"it is not analytic\", false]])\nPARAMETER ta3 | random_permutation([[\"it is not polynomial\", false],[ \"it is not bounded\", true],[ \"it is continuous in the complex plane\", false],[\"it is bounded in the complex plane\", false],[\"rational functions are examples\", true]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | 6\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | checkbox\nPART 2 ACCEPT | the right option\nPART 3 BOX | algebraic\nPART 3 ANSWER | 3\nPART 3 ACCEPT | any equivalent form\nPART 4 BOX | checkbox\nPART 4 ACCEPT | the right option",
+  "words": false,
+  "description": "(Liouville's Theorem) Suppose f is an entire function such that |f(z)| \\leq |z|^{n}M for |z| suffici…",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:checkbox",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student traces the proof that an entire f with |f(z)| ≤ M|z|^n is a polynomial of degree at most n, names the step each hypothesis supports, and deduces that a bounded entire function is constant.\nDESCRIPTION: The student reads the theorem and a six-step proof. Part a: tick the statements that apply to an analytic, non-entire f (five options such as \"it is not bounded\", \"rational functions are examples\"). Part b: type the number of the step that fails if f is analytic and bounded but not entire. Part c: type the step that fails if f is entire but the growth bound does not hold. Part d: tick what replacing the bound by |f(z)| ≤ M says about f (options include \"it is a polynomial of degree 0\", \"it is a constant function\", \"it is not entire\").\nSTRUCTURE: Four independent parts shown together, each with its own tree.\nRANDOMIZATION: Only the order of the tick-box options is shuffled (`ta2`, `ta3`); the answers are fixed.\nANSWER TESTS: Part a: \"it is not bounded\" and \"rational functions are examples\". Part b: 6. Part c: 3. Part d: \"it is a polynomial of degree 0\" and \"it is a constant function\". Numbers by algebraic equivalence; tick boxes must match exactly.\nFEEDBACK: No specific mistakes; each tree gives 1 or 0. A short worked solution names the answers and explains step 6 (needs r → ∞) and the degree-0 conclusion; penalty 0.1.\nKEYWORDS: analytic and entire functions; generalised Liouville theorem; Cauchy's integral formula for derivatives; polynomials of degree 0, Liouville theorem, entire function, polynomial growth, bounded, constant, proof step, analytic\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Analyzing-Liouville-s-Theorem-and-Function-Properties",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Calculating-Gradient-Divergence-and-Curl-of-a-Scalar-Field",
+  "title": "Calculating Gradient, Divergence, and Curl of a Scalar Field",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Calculating-Gradient-Divergence-and-Curl-of-a-Scalar-Field.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Calculating-Gradient-Divergence-and-Curl-of-a-Scalar-Field.xml (not stated)\nPARAMETER a | one of -1, 0, 1, 2, 3\nPARAMETER b | integer 1..5\nPARAMETER c | integer 1..10\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | ta1[1]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | ta1[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | ta1[3]\nPART 1 ACCEPT ans3 | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | factor(div_grad_f)\nPART 2 ACCEPT | any equivalent form\nPART 2 FOLLOWS | part 1\nPART 3 BOX ans5 | algebraic\nPART 3 ANSWER ans5 | ta3[1]\nPART 3 ACCEPT ans5 | any equivalent form\nPART 3 BOX ans6 | algebraic\nPART 3 ANSWER ans6 | ta3[2]\nPART 3 ACCEPT ans6 | any equivalent form\nPART 3 BOX ans7 | algebraic\nPART 3 ANSWER ans7 | ta3[3]\nPART 3 ACCEPT ans7 | any equivalent form\nPART 3 FOLLOWS | part 1",
+  "words": false,
+  "description": "You are given a scalar field f={@f@} , find: a) the gradient of f \\text{grad} (f)= \\nabla f = \\mathb…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:7"
+  ],
+  "plan": "GOAL: The student computes the gradient of a scalar field, then the divergence and the curl of that gradient.\nDESCRIPTION: Given f = c x^b e^(a y z) with numbers filled in, the student enters (a) the three components of grad f in three boxes, (b) div(grad f) in one box, (c) the three components of curl(grad f) in three boxes. All boxes take algebraic expressions.\nSTRUCTURE: Three parts shown together. Parts b and c are marked against the student's own gradient from part a as well as against the right answer.\nRANDOMIZATION: a is drawn from {-1, 0, 1, 2, 3}, b from 1 to 5, c from 1 to 10. When a = 0 the field depends on x alone.\nANSWER TESTS: Part a: the list of the three partial derivatives, all three right together, by algebraic equivalence. Part b: the sum of second partials (any equivalent form). Part c: the zero vector, all three components together.\nFEEDBACK: Part b gives full marks if the divergence matches the divergence of the student's own gradient, and also if it matches the right divergence even though the gradient was wrong (\"Hmm, how did this happen?\"). Part c works the same way with the curl. When part b is wrong, the feedback prints the student's answer and the divergence of their own gradient with no words. The worked solution gives the gradient, the divergence unfactored, and states the curl is zero; penalty 0.1.\nKEYWORDS: partial derivatives; gradient; divergence; curl; curl of a gradient is zero, gradient, divergence, curl, Laplacian, scalar field, partial derivative, vector calculus, exponential\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Calculating-Gradient-Divergence-and-Curl-of-a-Scalar-Field",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Calculating-the-Laplacian-of-a-Vector-Field",
+  "title": "Calculating the Laplacian of a Vector Field",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Calculating-the-Laplacian-of-a-Vector-Field.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Calculating-the-Laplacian-of-a-Vector-Field.xml (not stated)\nPARAMETER a | one of -1, 0, 1, 2, 3\nPARAMETER b | integer 1..5\nPARAMETER c | integer 1..10\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | ta1[1]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | ta1[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | ta1[3]\nPART 1 ACCEPT ans3 | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | factor(div_grad_f)\nPART 2 ACCEPT | any equivalent form\nPART 2 FOLLOWS | part 1",
+  "words": false,
+  "description": "The Laplacian of a scalar field is defined as div(grad\\;f)=\\nabla.(\\nabla\\;f) . This can also be wri…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student finds the gradient of a monomial scalar field and then its Laplacian as the divergence of that gradient.\nDESCRIPTION: The text recalls that the Laplacian is div(grad f) = f_xx + f_yy + f_zz, gives f = c x^b y^a z^c with numbers filled in, and asks for the three components of the gradient (three algebraic boxes), then, labelled b), the divergence of the gradient (one algebraic box).\nSTRUCTURE: Two parts shown together; the Laplacian part is marked against the student's own gradient as well as against the right answer.\nRANDOMIZATION: a from {-1, 0, 1, 2, 3} (0 removes y), b from 1 to 5, c from 1 to 10; c is both the coefficient and the power of z.\nANSWER TESTS: Gradient: all three components right together, any equivalent form. Laplacian: any form equivalent to the sum of the second partials.\nFEEDBACK: The Laplacian gets full marks if it matches the divergence of the student's own gradient, or the right value with a wrong gradient. When it is wrong, the feedback prints the student's answer and the divergence of their own gradient without words. The worked solution shows the gradient and the unfactored divergence; penalty 0.1.\nKEYWORDS: partial derivatives; second partial derivatives; gradient; divergence; Laplacian, Laplacian, gradient, divergence, scalar field, second derivative, partial derivative, monomial\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Calculating-the-Laplacian-of-a-Vector-Field",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Cauchy-2-3",
+  "title": "Cauchy [2, 3] []",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Cauchy-2-3.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Cauchy-2-3.xml (not stated)\nPART 1 BOX | string\nPART 1 ANSWER | \"0\"\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | notes\nPART 2 ANSWER | asdasdasds",
+  "words": false,
+  "description": "Consider the following statement and its proof. Let f be analytic in a simply connected domain D , a…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:notes",
+   "input:string",
+   "test:AlgEquiv",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student reads a proof of Cauchy's integral formula and decides whether it is correct or which step first goes wrong.\nDESCRIPTION: The statement f(z0) = (1/2πi)∮ f(z)/(z-z0) dz is followed by a 14-step proof: shrink C to a small circle C0, split the integrand as f(z0)/(z-z0) + (f(z)-f(z0))/(z-z0), parametrise C0 as z0 + r e^(2it) for t in [0, π] to get 2πi, then bound the second integral by continuity and the ML inequality. The student types 0 if the proof is correct, or the number of the first flawed step, and writes a short note explaining the answer.\nSTRUCTURE: One marked answer and one unmarked notes box, shown together.\nRANDOMIZATION: None: the values are fixed. The note \"Substitutions: [2, 3]\" suggests this is one of several versions made from a template with some steps swapped.\nANSWER TESTS: The proof is correct (the parametrisation with e^(2it) over [0, π] still goes round once), so the right answer is the string \"0\".\nFEEDBACK: \"Yes, this proof is correct.\" for 0; any other entry gets 0 marks and \"No, this proof in fact is correct.\" No worked solution; penalty 0.1.\nKEYWORDS: Cauchy's integral formula; deformation of contours; parametrising a circle; continuity; ML inequality, Cauchy integral formula, proof checking, flawed step, contour deformation, ML estimate, parametrisation, continuity\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Cauchy-2-3",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Complex-Analysis-Evaluation-and-Contour-Integration",
+  "title": "Complex Analysis Evaluation and Contour Integration",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Complex-Analysis-Evaluation-and-Contour-Integration.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to calculate the residues of a function \\(f(z)\\) at its poles, as well as evaluate contour integrals for \\(g(z)\\) over two different circular paths.\nMARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Complex-Analysis-Evaluation-and-Contour-Integration.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer -3..3, not 0\nPARAMETER ad | one of 1/2, 1/3, 1/4, 1/5, 2/3, 3/4, 2/5, 3/5, 4/5, 5/6, 1/6\nPARAMETER num | one of aa*z^2+ab*z+ac, +ab*z^2+ab*i, ac*z+ab, %e^(ab*z+ac), %e^z, z*%e^z, z*%e^(z^2)\nPARAMETER zo | i*rand_with_step(-6,6,1)\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | simplify(res_g_zo)\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | simplify(res_g_zp)\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 MISTAKE ans1 | 1 = 1 | 0\nPART 1 MISTAKE ans2 | 1 = 1 | 0\nPART 2 BOX ans3 | algebraic\nPART 2 ANSWER ans3 | simplify(2*%pi*%i*(res_g_zo+res_g_zp))\nPART 2 ACCEPT ans3 | any equivalent form\nPART 2 BOX ans4 | algebraic\nPART 2 ANSWER ans4 | simplify(2*%pi*%i*(res_g_zo))\nPART 2 ACCEPT ans4 | any equivalent form\nPART 2 FOLLOWS | part 1\nPART 2 MISTAKE ans3 | simplify(2*%pi*%i*(ans1+ans2)) | 0.8\nPART 2 MISTAKE ans3 | 1 = 1 | 0\nPART 2 MISTAKE ans4 | simplify(2*%pi*%i*ans1) | 0.8\nPART 2 MISTAKE ans4 | 1 = 1 | 0",
+  "words": false,
+  "description": "a) Evaluate the residues of&nbsp; \\displaystyle f(z)={@g(z)@} at its poles. &nbsp;Res (f(z),\\;{@zo@}…",
+  "fingerprint": [
+   "residue",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student finds the residues of a function with two simple poles on the imaginary axis and uses the residue theorem on a circle holding both poles and on a small circle around one.\nDESCRIPTION: Given f(z) = (numerator)/((z - z0)(z + z0)) with z0 a multiple of i, the student enters (a) the residue at z0 and at -z0, (b) the integral of f round |z| = |z0| + 2 and round a small circle |z - z0| = r. Four algebraic boxes.\nSTRUCTURE: Two parts shown together; the two integrals are also checked against 2πi times the student's own residues.\nRANDOMIZATION: z0 = i times an integer from -6 to 6. The numerator is drawn from seven forms (quadratics, linear, exponentials such as e^(ab z+ac), z e^z, z e^(z^2)) with ab from -5 to 5 (not 0), ac from -3 to 3 (not 0), aa from -1 to 1. The small radius is a fraction from 1/6 to 5/6.\nANSWER TESTS: Residues by algebraic equivalence. Large circle: 2πi times the sum of the residues. Small circle: 2πi times the residue at z0. Any equivalent form.\nFEEDBACK: A wrong residue gets \"Check that you have clearly identified the order of the pole\". An integral equal to 2πi times the student's own (wrong) residues gets 0.8 with a message that the theorem was applied correctly but the residues were wrong. The worked solution computes each residue as a limit and applies the residue theorem; penalty 0.1.\nKEYWORDS: simple poles; residues; Cauchy residue theorem; contour integrals over circles, residue, simple pole, residue theorem, contour integral, circle, complex analysis\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Complex-Analysis-Evaluation-and-Contour-Integration",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Converting-terminating-decimal-to-fraction-form",
+  "title": "Converting terminating decimal to fraction form",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Converting-terminating-decimal-to-fraction-form.xml",
+  "rows": "GOAL | (the authors' description, for now) Given a terminating decimal, need to convert to fraction form\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Converting-terminating-decimal-to-fraction-form.xml (not stated)\nPARAMETER aa | integer 27..399 step 5\nPARAMETER bb | integer 257..399 step 3\nPARAMETER val_decim | float(rand([val1_aa,val2_aa,val3_aa,val1_bb,val2_bb,val3_bb]))\nPART 1 BOX | algebraic\nPART 1 ANSWER | if val_decim=float(val1_aa) then val1_aa else (if val_decim=float(val2_aa) then val2_aa else (if val_decim=float(val3_aa) then val3_aa else (if val_decim=float(val1_bb) then val1_bb else (if val_decim=float(val2_bb) then val2_bb else val3_bb))))\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Convert the termination decimal {@val_decim@} to fraction form.",
+  "fingerprint": [
+   "rat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student writes a terminating decimal with one, two or three decimal places as an exact fraction.\nDESCRIPTION: The student is shown a decimal such as 3.25 or 0.287 and types it as a fraction in one algebraic box; decimals are not accepted.\nSTRUCTURE: A single part.\nRANDOMIZATION: Two integers are drawn (27 to 399 in steps of 5, and 257 to 399 in steps of 3); one of the six values obtained by dividing either by 10, 100 or 1000 is shown as a decimal.\nANSWER TESTS: Any expression equal to the exact rational value; the fraction need not be in lowest terms (325/100 or 3+1/4 would be accepted).\nFEEDBACK: Right or wrong only. The worked solution splits off the whole part, converts the decimal part to a fraction and recombines; penalty 0.1.\nKEYWORDS: place value; converting decimals to fractions; simplifying fractions, terminating decimal, fraction, conversion, rational number, simplify, place value\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Converting-terminating-decimal-to-fraction-form",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Determining-the-Solenoidal-Condition-for-a-Vector-Field",
+  "title": "Determining the Solenoidal Condition for a Vector Field",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Determining-the-Solenoidal-Condition-for-a-Vector-Field.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Determining-the-Solenoidal-Condition-for-a-Vector-Field.xml (not stated)\nPARAMETER a | one of -2, -1, 1, 2, 3\nPARAMETER b | integer 1..5\nPARAMETER c | integer 1..2\nPART 1 BOX | algebraic\nPART 1 ANSWER | d\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Recall that a vector field \\mathbf{F} is solenoidal if its divergence vanishes (i.e. \\text{div}\\;\\ma…",
+  "fingerprint": [
+   "diff",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student computes the divergence of a polynomial vector field and sets it to zero to find the unknown d.\nDESCRIPTION: The text recalls that a field is solenoidal when its divergence is zero and gives F = (b x^c + a x z) i + (b x y - z^c) j + (d z + a x y^b) k with numbers filled in. The student types d in one algebraic box.\nSTRUCTURE: A single part.\nRANDOMIZATION: a from {-2, -1, 1, 2, 3}, b from 1 to 5, c from 1 to 2.\nANSWER TESTS: The key is d = -(b c x^(c-1) + a z + b x), by algebraic equivalence.\nFEEDBACK: Right or wrong only. The worked solution shows div F with d treated as a constant, sets it to 0 and solves; penalty 0.1.\nKEYWORDS: partial derivatives; divergence; solenoidal vector fields, solenoidal, divergence free, divergence, vector field, partial derivative\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Determining-the-Solenoidal-Condition-for-a-Vector-Field",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Divergence-of-a-Vector-Field",
+  "title": "Divergence of a Vector Field",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Divergence-of-a-Vector-Field.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Divergence-of-a-Vector-Field.xml (not stated)\nPARAMETER aa | integer -15..15, not 0\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | f1[1]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | f1[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | f1[3]\nPART 1 ACCEPT ans3 | any equivalent form",
+  "words": false,
+  "description": "Given a example of a vector field \\mathbf{F} that has divergence {@aa@} at every point in space.&nbs…",
+  "fingerprint": [
+   "diff",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand_with_prohib",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student constructs a vector field whose divergence equals a given nonzero constant everywhere.\nDESCRIPTION: Given a number such as -7, the student enters the i, j, k components of any field F with div F equal to it, in three algebraic boxes.\nSTRUCTURE: A single part with three boxes marked together.\nRANDOMIZATION: The target divergence is an integer from -15 to 15, not 0.\nANSWER TESTS: The sum of ∂F1/∂x, ∂F2/∂y, ∂F3/∂z of the student's field must equal the target; any field that does so is accepted. The model answer is (aa x/3, aa y/3, aa z/3).\nFEEDBACK: Right or wrong only. The worked solution states the condition and gives two example fields with their divergence; penalty 0.1.\nKEYWORDS: partial derivatives; divergence of a vector field, divergence, vector field, example, constant divergence, partial derivative\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Divergence-of-a-Vector-Field",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-2",
+  "title": "Evaluating Complex Integral Using Argument Principle",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-2.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to apply the argument principle,to compute the integral given for the function f(z) along the closed contour C.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-2.xml (not stated)\nPARAMETER r | integer 2..7 step 1\nPARAMETER z1 | integer -4..4, not r\nPARAMETER z2 | integer 7..12, not r\nPARAMETER z3 | -rand_with_prohib(1,3,[r])*%i\nPARAMETER a1 | integer 1..4 step 1\nPARAMETER b1 | integer 1..4 step 1\nPARAMETER a2 | integer 1..4 step 1\nPARAMETER b2 | integer 1..3 step 1\nPARAMETER z6 | -rand_with_prohib(4,8,[r])*%i\nPARAMETER expo1 | integer 4..6 step 1\nPARAMETER expo2 | integer 2..4 step 1\nPARAMETER expo3 | integer 6..9 step 1\nPARAMETER expo4 | integer 4..9 step 1\nPART 1 BOX | numerical\nPART 1 ANSWER | count_z1 + count_z2 + count_z3\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | count_z4 + count_z5 + count_z3p +count_z6\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | 2*%pi*%i*(n0-np)\nPART 3 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "You need to count the number of zeros and poles of the following function f that are located within…",
+  "fingerprint": [
+   "expand",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:numerical",
+   "test:AlgEquiv",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student counts the zeros and poles of a rational function inside a circle, with multiplicity, and applies the argument principle.\nDESCRIPTION: Given f(z) = (z - z1)(z - z2)^p (z - z3)^q / (((z - z4)(z - z5))^q (z + z3)^s (z - z6)^t) with numbers filled in and C the circle |z| = r, the student enters the number of zeros inside C, the number of poles inside C, and the value of ∮ f'/f dz.\nSTRUCTURE: Three boxes shown together, each marked on its own (the integral is not checked against the student's counts).\nRANDOMIZATION: r from 2 to 7; z1 an integer from -4 to 4 (not r); z2 from 7 to 12; z3 = -i times 1 to 3; z4 = a1 + b1 i and z5 = a2 + b2 i with parts 1 to 4 (b2 negative), redrawn by a loop if on the circle; z6 = -i times 4 to 8; exponents p 4 to 6, q 2 to 4, s 6 to 9, t 4 to 9.\nANSWER TESTS: Zeros inside: the multiplicities of the zeros with |z| < r added up; poles inside: the same for poles; integral: 2πi(N0 - Np). Algebraic equivalence.\nFEEDBACK: Right or wrong only per box. The worked solution lists each zero and pole, says inside or outside, adds the counts and applies the formula; penalty 0.1.\nKEYWORDS: zeros and poles with multiplicity; modulus of a complex number; argument principle, argument principle, zeros, poles, multiplicity, order, logarithmic derivative, contour integral, circle\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-2",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-_version-2",
+  "title": "Evaluating Complex Integral Using Argument Principle _version 2",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-_version-2.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to apply the argument principle,to compute the integral given for the function f(z) along the closed contour C.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-_version-2.xml (not stated)\nPARAMETER r | integer 2..7 step 1\nPARAMETER z1 | integer -4..4, not r\nPARAMETER z2 | integer 7..12, not r\nPARAMETER z3 | -rand_with_prohib(1,3,[r])*%i\nPARAMETER a1 | integer 1..4 step 1\nPARAMETER b1 | integer 1..4 step 1\nPARAMETER a2 | integer 1..4 step 1\nPARAMETER b2 | integer 1..3 step 1\nPARAMETER z6 | -rand_with_prohib(4,8,[r])*%i\nPARAMETER expo1 | integer 4..6 step 1\nPARAMETER expo2 | integer 2..4 step 1\nPARAMETER expo3 | integer 6..9 step 1\nPARAMETER expo4 | integer 4..9 step 1\nPART 1 BOX | numerical\nPART 1 ANSWER | count_z2 + count_z3\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | count_z4 + count_z5 + count_z3p +count_z6\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | 2*%pi*%i*(n0-np)\nPART 3 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "You need to count the number of zeros and poles of the following function f that are located within…",
+  "fingerprint": [
+   "expand",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:numerical",
+   "test:AlgEquiv",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student counts the zeros and poles of a rational function inside a circle, with multiplicity, and applies the argument principle.\nDESCRIPTION: Given f(z) = (z - z2)^p (z - z3)^q / (((z - z4)(z - z5))^q (z + z3)^s (z - z6)^t) with numbers filled in and C the circle |z| = r, the student enters the number of zeros inside C, the number of poles inside C, and ∮ f'/f dz.\nSTRUCTURE: Three boxes shown together, each marked on its own.\nRANDOMIZATION: As in the other version: r 2 to 7; z2 from 7 to 12; z3 = -i times 1 to 3; z4, z5 complex with parts 1 to 4; z6 = -i times 4 to 8; exponents p 4 to 6, q 2 to 4, s 6 to 9, t 4 to 9. This version drops the simple zero z1 (still drawn but unused).\nANSWER TESTS: Zeros inside counted with multiplicity; poles inside likewise; integral 2πi(N0 - Np). Algebraic equivalence.\nFEEDBACK: Right or wrong only per box. The worked solution classifies each zero and pole and applies the formula; penalty 0.1.\nKEYWORDS: zeros and poles with multiplicity; modulus of a complex number; argument principle, argument principle, zeros, poles, multiplicity, order, logarithmic derivative, contour integral, circle\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-Complex-Integral-Using-Argument-Principle-_version-2",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-Line-Integral-along-a-Curve",
+  "title": "Evaluating Line Integral along a Curve",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integral-along-a-Curve.xml",
+  "rows": "GOAL | (the authors' description, for now) This question involves evaluating a line integral along a given curve. Students are asked to express the integral in a specific form using the parameterization of the curve and then evaluate it accordingly.\nMARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integral-along-a-Curve.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer 1..7\nPARAMETER ad | integer 1..5\nPARAMETER ll | integer -2..2 step 1\nPARAMETER ul | ll+1+rand(3)\nPART 1 BOX | algebraic\nPART 1 ANSWER | f_zt\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | dzt\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | simplify(integrate(integrant, t, ll, ul))\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 2\nPART 3 MISTAKE | simplify(integrate(s_integrant, t, ll, ul)) | 0.5",
+  "words": false,
+  "description": "Evaluate the integral \\displaystyle \\int_{C}({@ab@}z+{@ac@}\\bar{z}+{@cc@})\\;dz where C is the curve…",
+  "fingerprint": [
+   "diff",
+   "expand",
+   "integrate",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student evaluates a complex line integral of a z, z̄ and constant integrand along a parabola by parametrising it.\nDESCRIPTION: The student evaluates ∫_C (ab z + ac z̄ + cc) dz with C given by x(t) = ac t + aa, y(t) = ab t^2 for t from ll to ul. They enter f(z(t)) in terms of t, z'(t), and the value of the resulting t-integral, in three algebraic boxes.\nSTRUCTURE: Three steps shown together; the final value is checked against the student's own f(z(t)) times z'(t).\nRANDOMIZATION: aa from -1 to 1, ab from -5 to 5 (not 0), ac from 1 to 7, ad from 1 to 5 with cc = ad + aa i; the lower limit from -2 to 2 and the upper limit 1 to 3 above it.\nANSWER TESTS: f(z(t)) and z'(t) by algebraic equivalence; the integral by equivalence to the exact value.\nFEEDBACK: Wrong f(z(t)) gets a reminder of the substitution; wrong z'(t) is shown the correct derivative. For the integral: right value and consistent with the student's own integrand, 1; wrong value but equal to the integral of the student's own product, 0.5 (\"Your integrand is incorrect, but you evaluated the integral correctly\"). The worked solution substitutes, multiplies and integrates; penalty 0.1.\nKEYWORDS: complex conjugate; parametrised curves; complex line integrals; integrating polynomials, line integral, contour integral, parametrisation, complex conjugate, z bar, curve, parabola\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-Line-Integral-along-a-Curve",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-along-Circular-Paths",
+  "title": "Evaluating Line Integrals along Circular Paths",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-along-Circular-Paths.xml",
+  "rows": "GOAL | (the authors' description, for now) This question asks students to evaluate line integrals along circular paths with different center points. Students need to compute the integrals using the given function and circle parameters.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-along-Circular-Paths.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer -3..3, not 0\nPARAMETER ad | one of 1, 1/2, 1/3, 1/4, 1/5, 3/2, 3/4, 4/3, 5/3, 4/3, 6/5, 2\nPARAMETER num | one of aa*z^2+ab*z+ac, +ab*z^2+ab*i, ac*z+ab, %e^(ab*z+ac), cos(%pi*z/2), sin(%pi*z/2), cos(%pi*z/4), sin(%pi*z/4), %e^z, sin(%pi/4*z), cos(%pi/4*z)\nPARAMETER nn | integer 1..2\nPARAMETER zo | integer -6..6 step 1\nPARAMETER db | integer 3..7\nPART 1 BOX | algebraic\nPART 1 ANSWER | simplify((2*%pi*%i/nn!)*df(zo))\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | simplify(2*%pi*%i*f2(zo+db))\nPART 2 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Evaluate the integral \\displaystyle \\oint_{C}{@g(z)@}\\;dz where C is the circle i) \\displaystyle|{@z…",
+  "fingerprint": [
+   "cos",
+   "diff",
+   "simplify",
+   "sin",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student evaluates a closed integral round two small circles, one about a pole of order 2 or 3 using Cauchy's formula for derivatives, and one about a simple pole.\nDESCRIPTION: Given g(z) = (numerator)/((z - z0)^(n+1)(z - (z0 + db))) with numbers filled in, the student enters ∮ g dz round (i) |z - z0| = r and (ii) |z - (z0 + db)| = r, in two algebraic boxes.\nSTRUCTURE: Two independent parts shown together.\nRANDOMIZATION: n is 1 or 2 (pole order 2 or 3); z0 an integer from -6 to 6; db from 3 to 7; r one of 1, 1/2, 1/3, 1/4, 1/5, 3/2, 3/4, 4/3, 5/3, 6/5, 2 (always smaller than db, so each circle holds one pole). The numerator is one of eleven forms: quadratics, linear, e^(ab z+ac), e^z, sin or cos of πz/2 or πz/4.\nANSWER TESTS: (i) (2πi/n!) times the n-th derivative of numerator/(z - z0 - db) at z0; (ii) 2πi times numerator/(z - z0)^(n+1) at z0 + db. Algebraic equivalence.\nFEEDBACK: Right or wrong only. The worked solution states Cauchy's formula for derivatives and applies it to each circle; penalty 0.1.\nKEYWORDS: Cauchy integral formula; Cauchy formula for derivatives; poles of higher order; contour integrals over circles, Cauchy integral formula, derivatives, higher order pole, contour integral, circle, simple pole\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-Line-Integrals-along-Circular-Paths",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-for-Two-Different-Circular-Paths-b4",
+  "title": "Evaluating Line Integrals for Two Different Circular Paths (b4)",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-for-Two-Different-Circular-Paths-b4.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to compute line integrals of the function \\(\\oint_{C}{@g(z)@}\\;dz\\) for two distinct circular paths. In part (i), they are asked to evaluate the integral for a circle with radius \\({@rd@}\\) centered at \\(z_0={@zo@}\\), while in part (ii), they need to calculate it for a circle with the same radius but centered at \\(z_0={@zo+db@}\\).\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-Line-Integrals-for-Two-Different-Circular-Paths-b4.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer -3..3, not 0\nPARAMETER ad | one of 1, 1/2, 1/3, 1/4, 1/5, 3/2, 3/4, 4/3, 5/3, 4/3, 6/5, 2\nPARAMETER num | one of aa*z^2+ab*z+ac, +ab*z^2+ab*i, ac*z+ab, %e^(ab*z+ac), cos(%pi*z/2), sin(%pi*z/2), cos(%pi*z/4), sin(%pi*z/4), %e^z, sin(%pi/4*z), cos(%pi/4*z)\nPARAMETER nn | integer 1..2\nPARAMETER zo | integer -6..6 step 1\nPARAMETER db | integer 3..7\nPART 1 BOX | algebraic\nPART 1 ANSWER | simplify((2*%pi*%i/nn!)*df(zo))\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | simplify(2*%pi*%i*f2(zo+db))\nPART 2 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Evaluate the integral \\oint_{C}{@g(z)@}\\;dz where C is the circle i) |{@z-zo@}|={@rd@} . (a circle o…",
+  "fingerprint": [
+   "cos",
+   "diff",
+   "simplify",
+   "sin",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student evaluates a closed integral round two small circles, one about a pole of order 2 or 3 using Cauchy's formula for derivatives, and one about a simple pole.\nDESCRIPTION: Given g(z) = (numerator)/((z - z0)^(n+1)(z - (z0 + db))) with numbers filled in, the student enters ∮ g dz round (i) |z - z0| = r and (ii) |z - (z0 + db)| = r, in two algebraic boxes.\nSTRUCTURE: Two independent parts shown together.\nRANDOMIZATION: n is 1 or 2; z0 an integer from -6 to 6; db from 3 to 7; r from 1/5 to 2 (always smaller than db). The numerator is one of eleven forms: quadratics, linear, exponentials, sin or cos of πz/2 or πz/4.\nANSWER TESTS: (i) (2πi/n!) times the n-th derivative of numerator/(z - z0 - db) at z0; (ii) 2πi times numerator/(z - z0)^(n+1) at z0 + db. Algebraic equivalence.\nFEEDBACK: Right or wrong only. The worked solution applies Cauchy's formula for derivatives and the plain formula; penalty 0.1.\nKEYWORDS: Cauchy integral formula; Cauchy formula for derivatives; poles of higher order; contour integrals over circles, Cauchy integral formula, derivatives, higher order pole, contour integral, circle, simple pole\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-Line-Integrals-for-Two-Different-Circular-Paths-b4",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Evaluating-an-Improper-Integral-Involving-a-Cubic-Power",
+  "title": "Evaluating an Improper Integral Involving a Cubic Power",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-an-Improper-Integral-Involving-a-Cubic-Power.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to convert an improper integral into a contour integral over a semicircle, identify poles and their residues, and apply the Residue Theorem to evaluate the integral. The question also involves showing that the integral along the semicircular contour approaches zero as the radius becomes infinite.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Evaluating-an-Improper-Integral-Involving-a-Cubic-Power.xml (not stated)\nPARAMETER constant | (rand_with_step(1,5,1))^2\nPARAMETER power | integer 2..4\nPARAMETER aa | integer 1..5\nPARAMETER bb | integer 0..8\nPARAMETER cc | integer 0..8\nPART 1 BOX | algebraic\nPART 1 ANSWER | f_z\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | poles\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | root_const*i\nPART 3 ACCEPT | any equivalent form\nPART 4 BOX | algebraic\nPART 4 ANSWER | residue(quest_expr,x,root_const*%i)\nPART 4 ACCEPT | any equivalent form\nPART 5 BOX | algebraic\nPART 5 ANSWER | int(quest_expr,x,-inf,inf)\nPART 5 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Evaluate the following real improper integral \\displaystyle \\int_{-\\infty} ^{\\infty} {@quest_expr@}\\…",
+  "fingerprint": [
+   "int",
+   "residue",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:5"
+  ],
+  "plan": "GOAL: The student evaluates a real integral over the whole line of a quadratic over (x^2 + k^2)^m using the residue at the pole in the upper half plane.\nDESCRIPTION: Given ∫ from -∞ to ∞ of (aa x^2 + bb x + cc)/(x^2 + k^2)^m dx with numbers filled in, the student enters, in algebraic boxes: the integrand as f(z), the set of its poles, the pole in the upper half plane, the residue there, and the value of the integral.\nSTRUCTURE: Five steps shown together, each marked on its own against fixed answers.\nRANDOMIZATION: k from 1 to 5 (the constant is k^2); the power m from 2 to 4; aa from 1 to 5; bb and cc from 0 to 8.\nANSWER TESTS: f(z) equivalent to the integrand in z; the poles as the set {ki, -ki} in any order; the pole ki; the residue at ki; the integral 2πi times that residue. Algebraic equivalence.\nFEEDBACK: Right or wrong only per box. The worked solution finds the poles, the residue and applies the residue theorem; penalty 0.1.\nKEYWORDS: improper integrals; poles of rational functions; residues at higher-order poles; residue theorem; semicircular contours, improper integral, residue theorem, upper half plane, semicircle contour, pole, residue, rational function\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Evaluating-an-Improper-Integral-Involving-a-Cubic-Power",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Exploring-Scalar-Field-Properties",
+  "title": "Exploring Scalar Field Properties",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Exploring-Scalar-Field-Properties.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Exploring-Scalar-Field-Properties.xml (not stated)\nPARAMETER a | one of -1, 0, 1, 2, 3\nPARAMETER b | integer 1..5\nPARAMETER c | integer 1..10\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | ta1[1]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | ta1[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | ta1[3]\nPART 1 ACCEPT ans3 | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | factor(div_grad_f)\nPART 2 ACCEPT | any equivalent form\nPART 2 FOLLOWS | part 1\nPART 3 BOX ans5 | algebraic\nPART 3 ANSWER ans5 | ta3[1]\nPART 3 ACCEPT ans5 | any equivalent form\nPART 3 BOX ans6 | algebraic\nPART 3 ANSWER ans6 | ta3[2]\nPART 3 ACCEPT ans6 | any equivalent form\nPART 3 BOX ans7 | algebraic\nPART 3 ANSWER ans7 | ta3[3]\nPART 3 ACCEPT ans7 | any equivalent form\nPART 3 FOLLOWS | part 1",
+  "words": false,
+  "description": "You are given a scalar field f={@f@} , find: a) the gradient of f \\text{grad} (f)= \\nabla f = \\mathb…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:7"
+  ],
+  "plan": "GOAL: The student computes the gradient of a monomial scalar field, then the divergence and the curl of that gradient.\nDESCRIPTION: Given f = c x^b y^a z^c with numbers filled in, the student enters (a) the three components of grad f, (b) div(grad f), (c) the three components of curl(grad f). Seven algebraic boxes.\nSTRUCTURE: Three parts shown together; parts b and c are marked against the student's own gradient as well as the right answer.\nRANDOMIZATION: a from {-1, 0, 1, 2, 3} (0 removes y), b from 1 to 5, c from 1 to 10 (both the coefficient and the power of z).\nANSWER TESTS: Gradient: all three partials right together. Divergence: any form equivalent to the sum of second partials. Curl: the zero vector. Algebraic equivalence.\nFEEDBACK: Part b gives full marks for the divergence of the student's own gradient, or for the right divergence with a wrong gradient (\"Hmm, how did this happen?\"); part c likewise for the curl. A wrong part b prints the student's answer and the divergence of their gradient with no words. The worked solution gives the gradient, the divergence and states the curl is zero; penalty 0.1.\nKEYWORDS: partial derivatives; gradient; divergence; curl; curl of a gradient is zero, gradient, divergence, curl, Laplacian, scalar field, partial derivative, vector calculus\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Exploring-Scalar-Field-Properties",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Finding-Direction-of-Maximum-Directional-Derivative",
+  "title": "Finding Direction of Maximum Directional Derivative",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Finding-Direction-of-Maximum-Directional-Derivative.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Finding-Direction-of-Maximum-Directional-Derivative.xml (not stated)\nPARAMETER a | one of -5, -4, -3, -2, -1, 1\nPARAMETER b | integer 1..2\nPARAMETER c | -1-rand(2)\nPARAMETER d | one of -2, -1, 1, 2\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | ta1[1]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | ta1[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | ta1[3]\nPART 1 ACCEPT ans3 | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | mag_grad_f\nPART 2 ACCEPT | any equivalent form\nPART 2 FOLLOWS | part 1",
+  "words": false,
+  "description": "In what direction from the point {@pt@} is the directional derivative of&nbsp; f={@f@} &nbsp; a maxi…",
+  "fingerprint": [
+   "at",
+   "diff",
+   "ordergreat",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student finds the gradient of a function at a point as the direction of greatest increase and its length as the largest directional derivative.\nDESCRIPTION: Given f = a x^b y^d z^c and a point, the student enters the direction of the maximum directional derivative as i, j, k components (three algebraic boxes) and then its magnitude (one box).\nSTRUCTURE: Two parts shown together; the magnitude is checked against the length of the student's own vector as well as the right value.\nRANDOMIZATION: a from {-5, -4, -3, -2, -1, 1}, b 1 or 2, c -1 or -2, d from {-2, -1, 1, 2}. The point is (c, a, b), so no coordinate is 0 where a negative power needs it nonzero.\nANSWER TESTS: Direction: the gradient vector at the point, all three components exactly as that vector (equivalent form). Magnitude: its length, or the length of the student's own vector.\nFEEDBACK: The magnitude gets full marks if it matches the length of the student's vector (\"correct magnitude of your maximum\"), or the right length with a wrong vector (\"Hmm, how did this happen?\"). The worked solution gives the gradient at the point and its length; penalty 0.1.\nKEYWORDS: partial derivatives; gradient; directional derivative; magnitude of a vector, directional derivative, gradient, maximum, steepest ascent, magnitude, point\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Finding-Direction-of-Maximum-Directional-Derivative",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Finding-the-LCM-and-GCF-of-three-integers",
+  "title": "Finding the LCM and GCF of three integers",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Finding-the-LCM-and-GCF-of-three-integers.xml",
+  "rows": "GOAL | (the authors' description, for now) Students are given three randomly generated 2-3 digit numbers and must determine both the GCF and the LCM.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Finding-the-LCM-and-GCF-of-three-integers.xml (not stated)\nPARAMETER gcd_fact_list | rand_selection([2,2,3,3,5,7], rand(2)+2)\nPARAMETER num1_facts | rand_selection([3,3,3,5,5], rand(2)+1)\nPARAMETER num2_facts | rand_selection([2,2,2,5,5], rand(2)+2)\nPARAMETER num3_facts | rand_selection([2,2,2,3,3], rand(2)+2)\nPART 1 BOX | algebraic\nPART 1 ANSWER | product(gcd_fact_list[i], i, 1, length(gcd_fact_list))\nPART 1 ACCEPT | any equivalent form\nPART 1 MISTAKE | node2_test = 1, where node2_test: if integerp(ta1/ans1) then 1 else 0 | 0\nPART 2 BOX | algebraic\nPART 2 ANSWER | apply(lcm, num_list)\nPART 2 ACCEPT | any equivalent form\nPART 2 MISTAKE | node2_test = 1, where node2_test: if integerp(ans2/ta2) then 1 else 0 | 0",
+  "words": false,
+  "description": "Consider the three numbers {@num1@}, {@num2@} and {@num3@}. Find both the greatest common factor ( \\…",
+  "fingerprint": [
+   "divisors",
+   "product",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "block:foreach",
+   "block:if",
+   "rand:rand",
+   "rand:rand_selection",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student finds the greatest common factor and the least common multiple of three integers.\nDESCRIPTION: Three numbers built from small primes are shown; the student types (a) their GCF and (b) their LCM, each in one algebraic box.\nSTRUCTURE: Two independent parts shown together.\nRANDOMIZATION: The GCF is a product of 2 or 3 primes picked from {2, 2, 3, 3, 5, 7}. Each number is that GCF times 1 to 3 extra factors from a list that keeps the three numbers' extras free of a common prime ({3, 5} for the first, {2, 5} for the second, {2, 3} for the third), so the GCF is exactly the drawn product.\nANSWER TESTS: GCF and LCM by algebraic equivalence to the exact integers.\nFEEDBACK: GCF: a common factor that is not the greatest gets 0 with a message saying so; a number that does not divide all three gets 0 with a message naming which numbers it fails to divide. LCM: a common multiple that is not the least, or a number that is not a multiple of each, is handled the same way. The worked solution shows the three prime factorisations and takes the smallest and largest powers; penalty 0.1.\nKEYWORDS: prime factorisation; greatest common factor; least common multiple, GCF, GCD, HCF, LCM, prime factorisation, common factor, common multiple, integers\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Finding-the-LCM-and-GCF-of-three-integers",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Finding-the-images-of-a-line-and-circle-after-reflection",
+  "title": "Finding the images of a line and circle after reflection",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Finding-the-images-of-a-line-and-circle-after-reflection.xml",
+  "rows": "GOAL | (the authors' description, for now) Given the equation of a line and a circle, need to find their images after reflection.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Finding-the-images-of-a-line-and-circle-after-reflection.xml (not stated)\nPARAMETER a | integer -3..3, not 0\nPARAMETER b | integer -3..3, not 0\nPARAMETER c | integer -5..5, not 0, b\nPARAMETER x0 | integer 0..4\nPARAMETER y0 | one of 3/2, -3/2, 3, 2, 1/4\nPARAMETER rr | integer 30..45 step 5\nPARAMETER r | one of sqrt(45)/2, 3, 2, 5\nPART 1 BOX | algebraic\nPART 1 ANSWER | y=a*x+bb\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | (x-val_e)^2+(y-val_f)^2=r^2\nPART 2 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "a. Find image of the line {@line1@} after reflection in the line {@axis_refl@} l^{\\prime}: b. Find i…",
+  "fingerprint": [
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student reflects a line parallel to the mirror line, and a circle, in a line y = ax + c and gives the equation of each image.\nDESCRIPTION: (a) Find the image of the line y = ax + b after reflection in y = ax + c; (b) find the image of the circle x^2 + y^2 - 2x0 x - 2y0 y = r^2 - x0^2 - y0^2 after reflection in the same line. Each answer is an equation typed in one algebraic box.\nSTRUCTURE: Two independent parts shown together.\nRANDOMIZATION: a and b from -3 to 3 (not 0), c from -5 to 5 (not 0 and not b); centre x0 from 0 to 4, y0 one of 3/2, -3/2, 3, 2, 1/4; radius one of √45/2, 3, 2, 5.\nANSWER TESTS: (a) y = ax + bb, with bb computed from a reflected point; (b) (x - e)^2 + (y - f)^2 = r^2 with (e, f) the reflected centre. Algebraic equivalence of equations.\nFEEDBACK: Right or wrong only. The worked solution reflects the point (0, b) to find the new intercept, and reflects the centre using the perpendicular slope and the midpoint condition; penalty 0.1.\nKEYWORDS: equations of lines and circles; reflection in a line; perpendicular gradients; midpoints; completing the square, reflection, image, line, circle, centre, mirror line, coordinate geometry\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Finding-the-images-of-a-line-and-circle-after-reflection",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Identifying-Derivative-Relationship-in-Argument-Principle-Integration",
+  "title": "Identifying Derivative Relationship in Argument Principle Integration",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Identifying-Derivative-Relationship-in-Argument-Principle-Integration.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to recognize that the numerator of the integral is the derivative of the denominator while evaluating the integral using the argument principle\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Identifying-Derivative-Relationship-in-Argument-Principle-Integration.xml (not stated)\nPARAMETER aa | integer -10..10 step 1\nPARAMETER ab | integer 3..6\nPARAMETER bb | one of aa+ab, aa-ab, aa+ab*%i, aa-ab*%i\nPARAMETER cc | integer 2..6\nPART 1 BOX | algebraic\nPART 1 ANSWER | 4*%pi*%i\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Use the argument principle to evaluate \\displaystyle \\oint_{C} \\frac{{@dfz@}}{{@fz@}}dz , where C is…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student sees that the integrand is f'(z)/f(z) for a cubic with a double zero at the centre of the circle, and uses the argument principle to evaluate the contour integral.\nDESCRIPTION: The student evaluates the closed integral of f'(z)/f(z) around the circle |z - a| = 2. The denominator is shown factored as f(z) = c(z - b)(z - a)^2 and the numerator is its derivative, also factored, but the question does not say they are related. A hint says to look carefully at the numerator and the denominator. One algebraic box takes the value of the integral.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: The centre `aa` is an integer from -10 to 10. The third zero `bb` is `aa` moved by `ab` (3 to 6) right, left, up or down, so it always lies outside the circle. The coefficient `cc` is 2 to 6. The answer is 4*pi*i in every variant.\nANSWER TESTS: 4*%pi*%i in any algebraically equivalent form. Floats are refused.\nFEEDBACK: A wrong answer is told only that it is wrong. The worked solution notes that the numerator is the derivative of the denominator and that a is a double zero inside the circle. It then states the argument principle (2 pi i times zeros minus poles, counted with multiplicity) and gets 4 pi i. Each extra try costs 0.1.\nKEYWORDS: argument principle; zeros with multiplicity; logarithmic derivative, argument principle, logarithmic derivative, double zero, multiplicity, contour integral, circle\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Identifying-Derivative-Relationship-in-Argument-Principle-Integration",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Integral-Evaluation-Along-a-Parameterized-Curve",
+  "title": "Integral Evaluation Along a Parameterized Curve",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Integral-Evaluation-Along-a-Parameterized-Curve.xml",
+  "rows": "GOAL | (the authors' description, for now) This question involves evaluating an integral along a given curve parameterized by \\(x(t)\\) and \\(y(t)\\). The task is to express the integral in a specific form using the parameterization of the curve, and then calculate the integral using the provided expressions for \\(f(z(t))\\) and \\(z'(t)\\).\nMARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Integral-Evaluation-Along-a-Parameterized-Curve.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer -3..3, not 0\nPARAMETER ad | integer 1..5\nPARAMETER ll | integer -2..2 step 1\nPARAMETER ul | ll+1+rand(3)\nPART 1 BOX | algebraic\nPART 1 ANSWER | f_zt\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | dzt\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | simplify(integrate(integrant, t, ll, ul))\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 2\nPART 3 MISTAKE | simplify(integrate(s_integrant, t, ll, ul)) | 0.5",
+  "words": false,
+  "description": "Evaluate the integral \\displaystyle \\int_{C}({@f(z)@})\\;dz where C is the curve given by \\displaysty…",
+  "fingerprint": [
+   "diff",
+   "expand",
+   "integrate",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student evaluates the complex line integral of a linear function along a parametrised curve: substitute z(t), differentiate z(t), then integrate in t.\nDESCRIPTION: The question gives f(z) = pz + q and a curve x(t) = a t^2 + q t, y(t) = p t + d for ll <= t <= ul. The student enters three things in algebraic boxes: f(z(t)) as an expression in t, then z'(t), then the value of the integral from ll to ul of f(z(t)) z'(t) dt. The value is a complex number.\nSTRUCTURE: Three parts shown at once, each with its own tree. Parts 1 and 2 are marked against the key alone. Part 3 is marked against the key and also against the integral of the student's own product `ans1*ans2` (follow-through).\nRANDOMIZATION: `aa` is -1, 0 or 1. `ab` is a nonzero integer from -5 to 5. `ac` is a nonzero integer from -3 to 3. `ad` is 1 to 5. The lower limit `ll` is -2 to 2 and the upper limit `ul` is 1 to 3 above it.\nANSWER TESTS: Part 1: `f_zt`, which is f(x(t) + i y(t)) expanded, in any equivalent form. Part 2: `dzt` = x'(t) + i y'(t), in any equivalent form. Part 3: `ta3`, the exact value of the integral, in any equivalent form. Floats are refused.\nFEEDBACK: A wrong part 1 is reminded that z = x + iy with the given x(t) and y(t). A wrong part 2 is shown z(t) and z'(t), which gives the answer away. Part 3 has three outcomes. A value that misses the key but equals the integral of the student's own f(z(t)) z'(t) gets 0.5, with a message that the integrand is wrong but the integration is right. A value that matches neither gets 0 and \"check your steps\". A value that matches the key but not the student's own product also gets 0, with a message meant to show both integrals. The worked solution writes out the integrand and its integral.\nKEYWORDS: parametrised curves; complex line integrals; integrating polynomials, line integral, contour integral, parametrisation, curve, linear function, complex integration\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Integral-Evaluation-Along-a-Parameterized-Curve",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Interpreting-complex-numbers-on-an-Argand-diagram",
+  "title": "Interpreting complex numbers on an Argand diagram",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Interpreting-complex-numbers-on-an-Argand-diagram.xml",
+  "rows": "GOAL | (the authors' description, for now) Given three points plotted on an Argand diagram, students must determine the complex numbers represented.\nMARKING | penalty 0.1; partial credit for named mistakes\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Interpreting-complex-numbers-on-an-Argand-diagram.xml (not stated)\nPARAMETER quads | rand_selection([[1,1], [-1,1], [1,-1], [-1,-1]], 3)\nPARAMETER point1 | quads[1]*[rand(5)+1, rand(5)+1]\nPARAMETER point2 | quads[2]*[rand(5)+1, rand(5)+1]\nPARAMETER point3 | quads[3]*[rand(5)+1, rand(5)+1]\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | point1[1] + i*point1[2]\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | algebraic\nPART 1 ANSWER ans2 | point2[1] + i*point2[2]\nPART 1 ACCEPT ans2 | any equivalent form\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | point3[1] + i*point3[2]\nPART 1 ACCEPT ans3 | any equivalent form\nPART 1 MISTAKE ans1 | node2_test = 1, where node2_test: if member(ans1, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans1 | node3_test = 1, where node3_test: if ans2=ans1 then 1 else 0 | 0\nPART 1 MISTAKE ans1 | node4_test = 1, where node4_test: if member(ans2, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans1 | node5_test = 1, where node5_test: if ans3=ans1 or ans3=ans2 then 1 else 0 | 0\nPART 1 MISTAKE ans1 | node6_test = 1, where node6_test: if member(ans3, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans2 | node2_test = 1, where node2_test: if member(ans1, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans2 | node3_test = 1, where node3_test: if ans2=ans1 then 1 else 0 | 0\nPART 1 MISTAKE ans2 | node4_test = 1, where node4_test: if member(ans2, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans2 | node5_test = 1, where node5_test: if ans3=ans1 or ans3=ans2 then 1 else 0 | 0\nPART 1 MISTAKE ans2 | node6_test = 1, where node6_test: if member(ans3, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans3 | node2_test = 1, where node2_test: if member(ans1, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans3 | node3_test = 1, where node3_test: if ans2=ans1 then 1 else 0 | 0\nPART 1 MISTAKE ans3 | node4_test = 1, where node4_test: if member(ans2, [ta1, ta2, ta3]) then 1 else 0 | 0.33\nPART 1 MISTAKE ans3 | node5_test = 1, where node5_test: if ans3=ans1 or ans3=ans2 then 1 else 0 | 0\nPART 1 MISTAKE ans3 | node6_test = 1, where node6_test: if member(ans3, [ta1, ta2, ta3]) then 1 else 0 | 0.33",
+  "words": false,
+  "description": "Write the complex numbers represented by the points on the Argand diagram below. You can give your a…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "block:jsxgraph",
+   "rand:rand",
+   "rand:rand_selection",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student reads three plotted points on an Argand diagram and writes them as complex numbers a + bi.\nDESCRIPTION: A JSXGraph grid from -6 to 6 shows three fixed, unlabelled points. The student types the three complex numbers, in any order, into three small algebraic boxes labelled (a), (b) and (c).\nSTRUCTURE: One tree marks the three boxes together, and their order does not matter.\nRANDOMIZATION: Three of the four quadrants are drawn at random, one for each point. Each coordinate has size 1 to 5, so the points are integer grid points in different quadrants and never on an axis.\nANSWER TESTS: The set of the three answers must equal the set of the three plotted numbers (AlgEquiv on sets), in any order and any equivalent form. i is read as the imaginary unit.\nFEEDBACK: Full marks shows no message. Otherwise each box is checked in turn. A box holding one of the plotted numbers earns 0.33 and is called correct, and any other number is called incorrect. A box that repeats an earlier box earns nothing and gets a message that the three points are distinct. The worked solution explains that the x-position is the real part and the y-position the imaginary part, then lists each point with its number.\nKEYWORDS: complex numbers; Argand diagram; real and imaginary parts, Argand diagram, complex plane, real part, imaginary part, plotted points, JSXGraph\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Interpreting-complex-numbers-on-an-Argand-diagram",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/LaTeX-in-checkboxes-input",
+  "title": "LaTeX in checkboxes input",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/LaTeX-in-checkboxes-input.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/LaTeX-in-checkboxes-input.xml (not stated)\nPART 1 BOX | checkbox\nPART 1 ACCEPT | the right option",
+  "words": false,
+  "description": "For which values of z does this bound hold?",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:checkbox",
+   "test:AlgEquiv",
+   "boxes:1"
+  ],
+  "plan": "GOAL: It appears to be a trial item for showing LaTeX in checkbox options. As a question, it asks for which values of z a bound holds.\nDESCRIPTION: The student sees a one-item list, \"For which values of z does this bound hold?\", and a checkbox with the options x, y and \"none of the above\". No bound, function or proof is shown.\nSTRUCTURE: One part, one checkbox.\nRANDOMIZATION: None: the values are fixed.\nANSWER TESTS: The ticked set must be exactly the option x.\nFEEDBACK: A wrong choice is told to look at \"step 9)\" and at the definition of continuity at z_0, and is asked which circle this is possible in and what its radius is. None of these appears in the question. There is no worked solution.\nKEYWORDS: checkbox input with typeset options; continuity at a point (named in its feedback), checkbox, LaTeX, MathJax, multiple choice, typeset options, test item, bound\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/LaTeX-in-checkboxes-input",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Liouville-s-Theorem-and-Function-Properties",
+  "title": "Liouville's Theorem and Function Properties",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Liouville-s-Theorem-and-Function-Properties.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Liouville-s-Theorem-and-Function-Properties.xml (not stated)\nPARAMETER ta3 | random_permutation([[\"it is a rational function\", false],[ \"it is bounded\", false],[ \"it is continuous\", true],[\"its domain is not the entire complex plane\", true],[\"it is non-constant\", false]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | 6\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX ans10 | boolean\nPART 2 ACCEPT ans10 | the right option\nPART 2 BOX ans11 | boolean\nPART 2 ACCEPT ans11 | the right option\nPART 2 BOX ans12 | boolean\nPART 2 ACCEPT ans12 | the right option\nPART 3 BOX ans13 | boolean\nPART 3 ACCEPT ans13 | the right option\nPART 3 BOX ans14 | boolean\nPART 3 ACCEPT ans14 | the right option\nPART 3 BOX ans15 | boolean\nPART 3 ACCEPT ans15 | the right option\nPART 4 BOX ans16 | boolean\nPART 4 ACCEPT ans16 | the right option\nPART 4 BOX ans17 | boolean\nPART 4 ACCEPT ans17 | the right option\nPART 4 BOX ans18 | boolean\nPART 4 ACCEPT ans18 | the right option\nPART 5 BOX | boolean\nPART 5 ACCEPT | the right option\nPART 6 BOX | algebraic\nPART 6 ANSWER | 1\nPART 6 ACCEPT | any equivalent form\nPART 7 BOX ans20 | boolean\nPART 7 ACCEPT ans20 | the right option\nPART 7 BOX ans21 | boolean\nPART 7 ACCEPT ans21 | the right option\nPART 7 FOLLOWS | part 5\nPART 8 BOX ans22 | boolean\nPART 8 ACCEPT ans22 | the right option\nPART 8 BOX ans23 | boolean\nPART 8 ACCEPT ans23 | the right option\nPART 8 BOX ans24 | boolean\nPART 8 ACCEPT ans24 | the right option\nPART 9 BOX ans25 | boolean\nPART 9 ACCEPT ans25 | the right option\nPART 9 BOX ans26 | boolean\nPART 9 ACCEPT ans26 | the right option\nPART 9 BOX ans27 | boolean\nPART 9 ACCEPT ans27 | the right option\nPART 10 BOX | algebraic\nPART 10 ANSWER | 3\nPART 10 ACCEPT | any equivalent form\nPART 11 BOX | checkbox\nPART 11 ACCEPT | the right option\nPART 12 BOX ans4 | boolean\nPART 12 ACCEPT ans4 | the right option\nPART 12 BOX ans5 | boolean\nPART 12 ACCEPT ans5 | the right option\nPART 12 BOX ans6 | boolean\nPART 12 ACCEPT ans6 | the right option\nPART 13 BOX ans7 | boolean\nPART 13 ACCEPT ans7 | the right option\nPART 13 BOX ans8 | boolean\nPART 13 ACCEPT ans8 | the right option\nPART 13 BOX ans9 | boolean\nPART 13 ACCEPT ans9 | the right option",
+  "words": false,
+  "description": "(Liouville's Theorem) Suppose f is an entire function that is bounded by some constant M > 0 such th…",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:boolean",
+   "input:checkbox",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:28"
+  ],
+  "plan": "GOAL: The student classifies functions as analytic, entire or bounded, and finds which step of the proof of Liouville's theorem fails when one hypothesis is dropped.\nDESCRIPTION: The question states Liouville's theorem (a bounded entire function is constant) and gives a six-step proof using Cauchy's integral formula for derivatives and the estimate |f^(k)(z0)| <= k! M / r^k. Then:\n(a) for f analytic but not entire, the student ticks which of five statements must be true (checkbox);\n(b) a table of eight functions, each with true/false boxes for analytic, entire and bounded (24 boolean boxes): sin z on C, 1/(z-k) on C\\{k}, 1/(z-k) outside the disc |z-k| < 1, |z|, z^3 - 4z^2 + 3z - 1, e^(1/z) on C\\{0}, the constant 1, and e^(iz) for real z;\n(c), (d) and (e) ask for the number of the step that fails if f is bounded but not analytic, if f is analytic and bounded but not entire, and if f is entire but not bounded (algebraic boxes).\nSTRUCTURE: There are thirteen independent trees, all shown at once: one for each table row (its three boxes marked together, all or nothing), one for the checkbox, and one for each step number.\nRANDOMIZATION: Only the order of the five checkbox statements is shuffled; everything else is fixed.\nANSWER TESTS: (a) Exactly \"it is continuous\" and \"its domain is not the entire complex plane\".\n(b) Each row is right only if all three boxes match (analytic, entire, bounded):\n- sin z: T, T, F\n- 1/(z-k) on C\\{k}: T, F, F\n- 1/(z-k) outside the disc: T, F, T\n- |z|: F, F, F\n- the cubic: T, T, F\n- e^(1/z): T, F, F\n- 1: T, T, T\n- e^(iz) on R: T, F, T\n(c) Step 1. (d) Step 6. (e) Step 3. Equivalent forms are accepted.\nFEEDBACK: Each table row and each step number shows the same explanation whether the answer is right or wrong. Examples: sin z is entire but unbounded; |z| is not analytic; 1/(z-k) is bounded once a disc around k is removed; step 6 needs r to grow without limit; the bound is used in step 3; step 1 needs analyticity. The checkbox explains every statement, but only when the answer is wrong. There is no worked solution.\nKEYWORDS: analytic and entire functions; bounded functions; singularities; Liouville's theorem; Cauchy's integral formula for derivatives; estimating contour integrals, Liouville theorem, entire function, analytic, bounded, constant function, proof, Cauchy integral formula, singularity, property table\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Liouville-s-Theorem-and-Function-Properties",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Points-of-Discontinuity-for-Given-Functions",
+  "title": "Points of Discontinuity for Given Functions",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Points-of-Discontinuity-for-Given-Functions.xml",
+  "rows": "GOAL | (the authors' description, for now) This question asks students to identify the points of discontinuity for given functions. Students are required to provide their answers as sets and justify their responses.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Points-of-Discontinuity-for-Given-Functions.xml (not stated)\nPARAMETER aa1 | integer -11..1\nPARAMETER bb1 | integer -11..2\nPARAMETER pm1 | one of -1, 1\nPARAMETER aa | integer 1..8\nPARAMETER pm2 | one of -1, 1\nPARAMETER bb | integer 1..8\nPARAMETER aa2 | integer -11..1\nPARAMETER bb2 | integer -11..2\nPART 1 BOX | algebraic\nPART 1 ANSWER | {zz1, cz1}\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | {zz2, cz2}\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | {aa2}\nPART 3 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "At what points are the following functions discontinuous? Write your answer as a set {a,b,c}. f(z) =…",
+  "fingerprint": [
+   "conjugate",
+   "expand",
+   "imagpart",
+   "test:Sets"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:Sets",
+   "rand:rand",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student finds where three rational functions of z are discontinuous by finding the zeros of their denominators.\nDESCRIPTION: Three functions are given:\n- f(z): a quadratic with imaginary roots over a quadratic (z - p)(z - q) with real integer roots;\n- g(z): a linear function over z^2 + b^2;\n- h(z) = c/(z - a).\nFor each one, the student types the points of discontinuity as a set {a, b, ...} in an algebraic box.\nSTRUCTURE: Three independent parts shown together.\nRANDOMIZATION: f's denominator has roots p and q, each ±(1 to 8). g's denominator is (z + b i)(z - b i) with b from -11 to 2; when b = 0 it becomes z(z + 2i). g's numerator is a1 z + b1, with a1 from -11 to 1 and b1 from -11 to 2. h is b1/(z - a2), with a2 from -11 to 1. The same b1 is used in g and h.\nANSWER TESTS: Sets test (the same elements in any order). Part 1 key `ta1` = {-p i, -q i}. Part 2 key {b i, -b i}. Part 3 key {a2}.\nFEEDBACK: A wrong answer is told that the points are the roots of the denominator and is shown the key. The worked solution sets each denominator to zero, factorises it, lists the roots and gives the key set.\nKEYWORDS: continuity of rational functions, roots of quadratics, complex roots, sets, discontinuity, rational function, denominator, zeros, roots, complex variable, singular points, set\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Points-of-Discontinuity-for-Given-Functions",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Proof-of-Liouville-s-Theorem-with-Gaps",
+  "title": "Proof of Liouville's Theorem with Gaps",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Proof-of-Liouville-s-Theorem-with-Gaps.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Proof-of-Liouville-s-Theorem-with-Gaps.xml (not stated)\nPARAMETER ta2 | random_permutation([[0,false,\"induction hypothesis\"],[1,true,\"triangle inequalities\"],[2,false,\"Cauchy-Riemann inequality\"],[3,false,\"Cauchy Integral theorem\"],[4,false,\"assumption on boundedness\"]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | f(z)/(z-z_0)^(k+1)\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | dropdown\nPART 2 ACCEPT | the right option\nPART 3 BOX | algebraic\nPART 3 ANSWER | abs(z)^n*M\nPART 3 ACCEPT | any equivalent form\nPART 4 BOX | algebraic\nPART 4 ANSWER | k!*M*((r+|z_0|)^n)/(r^k)\nPART 4 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Below is a statement of Liouville's theorem, and a proof. Fill in the gaps in the proof below. Notes…",
+  "fingerprint": [
+   "f",
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student completes a proof that an entire function with |f(z)| <= M|z|^n for large |z| is a polynomial of degree at most n.\nDESCRIPTION: The question shows this generalised Liouville theorem and a proof by Cauchy estimates, with four gaps:\n1. the integrand in Cauchy's formula for the k-th derivative (algebraic);\n2. the name of the inequality used next (dropdown of five);\n3. the bound placed on |f(z)| inside the integral (algebraic; the student is told to type abs(z) and z_0);\n4. the final estimate after using the circle's length 2 pi r (algebraic).\nSTRUCTURE: Four independent gaps in one proof, all shown at once, each with its own tree.\nRANDOMIZATION: Only the order of the dropdown options is shuffled.\nANSWER TESTS: Gap 1: f(z)/(z - z_0)^(k+1). Gap 2: \"triangle inequalities\". Gap 3: abs(z)^n*M. Gap 4: k!*M*(r+abs(z_0))^n/r^k. The algebraic gaps accept any equivalent form.\nFEEDBACK: None: there are no messages and no worked solution.\nKEYWORDS: Cauchy integral formula for derivatives, triangle inequality for integrals, entire functions, contour integrals, arc length of a circle, Liouville theorem, entire function, polynomial growth, Cauchy integral formula, derivative estimate, triangle inequality, proof, fill in the gaps\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Proof-of-Liouville-s-Theorem-with-Gaps",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Proof-question-and-computation-of-the-angle-between-curves-at-a-point",
+  "title": "Proof question and computation of the angle between curves at a point.",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Proof-question-and-computation-of-the-angle-between-curves-at-a-point.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to analyze the correctness of a proof regarding the angle determination between two curves when one or both curves have zero tangent vectors, and to explain why taking the limit of arguments represents the angle between the curves.\nMARKING | penalty 0.1; partial credit for named mistakes\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Proof-question-and-computation-of-the-angle-between-curves-at-a-point.xml (not stated)\nPARAMETER count | integer 0..4\nPARAMETER ta6 | random_permutation([[\"the limit will exist and will be zero\", true],[\"the limit will exist and will be nonzero\", false], [\"the limit will not exist and will be zero\", false], [\"the limit will not exist and will be nonzero\", false]])\nPARAMETER a | integer -5..5, not 0\nPARAMETER b | integer -5..5, not 0\nPARAMETER n | integer 2..5 step 1\nPARAMETER z2 | one of a*t^2+%i*a*t^2, b*t^2+%i*b*sqrt(3)*t^2, sqrt(3)*t^2+%i*3*t^2, t^2+%i*(1/sqrt(3))*t^2, a*t^2+%i*(1/sqrt(3))*a*t^2\nPARAMETER ta4 | random_permutation([[\"Yes\", true],[\"No\", false]])\nPART 1 BOX ans1 | algebraic\nPART 1 ANSWER ans1 | rand(5)\nPART 1 ACCEPT ans1 | any equivalent form\nPART 1 BOX ans2 | string\nPART 1 ANSWER ans2 | if count=1 then \"not defined\" else (if count=2 then \"does not represent\" else (if count=3 then \"undefined\" else (if count=4 then \"not defined\" else \"the proof is correct\")))\nPART 1 ACCEPT ans2 | other: the same text\nPART 2 BOX ans3 | algebraic\nPART 2 ANSWER ans3 | lim_z1+lim_z2\nPART 2 ACCEPT ans3 | any equivalent form\nPART 2 BOX ans4 | radio\nPART 2 ACCEPT ans4 | the right option\nPART 3 BOX | string\nPART 3 ANSWER | \"constant\"\nPART 3 ACCEPT | other: the same text\nPART 3 MISTAKE | ans6 = mcq_correct(ta6)[1] | 0.5\nPART 4 BOX | dropdown\nPART 4 ACCEPT | the right option",
+  "words": false,
+  "description": "This problem concerns determining the angle between two curves C_{1} and C_{2} at a point where one…",
+  "fingerprint": [
+   "at",
+   "atan",
+   "del",
+   "diff",
+   "imagpart",
+   "limit",
+   "mcq_correct",
+   "realpart",
+   "sqrt",
+   "test:AlgEquiv",
+   "test:StringSloppy"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "input:radio",
+   "input:string",
+   "test:AlgEquiv",
+   "test:StringSloppy",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "rand:random_permutation",
+   "boxes:6"
+  ],
+  "plan": "GOAL: The student spots a planted error in an argument about why the difference of arguments fails when a tangent vector is zero, justifies the limit-of-arguments definition of the angle, and computes the angle between two curves at the origin.\nDESCRIPTION: The question has three parts.\n(a) A four-step argument about arg(z) at 0 is shown, sometimes with one word changed so that one step is false. The student enters 0 if the argument is correct, or else the number of the faulty step (algebraic). Then the student types the correct wording, or \"the proof is correct\" (string).\n(b) A sentence with a gap, \"if z1'(t) = 0 then z1(t) is a ___\" (string), followed by a dropdown about what happens to the limit.\n(c) The angle θ at z0 = 0 between z1(t) = a t + b i t^n and z2(t) = (p + q i) t^2 for -1 <= t <= 1 (algebraic), then a Yes/No radio, \"does this match your intuition?\".\nSTRUCTURE: Five trees, all shown at once: the step number, the wording, part (b)'s pair (0.5 each), the angle, and the Yes/No.\nRANDOMIZATION: `count` (0 to 4) decides whether the argument is correct or which step carries the planted wrong word. a and b are nonzero integers from -5 to 5, and n is 2 to 5. z2 is one of five curves whose directions give π/4, π/3 or π/6. The dropdown and radio orders are shuffled.\nANSWER TESTS: Step number: equal to `count`. Wording: a loose string match (StringSloppy) to \"not defined\", \"does not represent\", \"undefined\" or \"the proof is correct\"; for some steps \"undefined\" and \"not defined\" are meant to be accepted as synonyms. Part (b): \"constant\" (loose string match) and \"the limit will exist and will be zero\". Part (c): θ is the sum of the limiting arctan(Im/Re) of z1 (which is 0) and of z2, so π/4, π/3 or π/6, in any equivalent form; and \"Yes\".\nFEEDBACK: When the planted error is in steps 1 to 4, a wrong step number is told the right step and the right word. When the argument was correct, a wrong step number gets no message. The other boxes are only marked right or wrong, without messages. The worked solution gives the corrected argument and the part (b) justification. It then computes the two limiting arguments with arctan(Im/Re).\nKEYWORDS: argument of a complex number, tangent vectors of parametrised curves, limits, principal argument, arctangent, angle between curves, argument, zero tangent vector, parametrised curve, limit, flawed proof, principal argument\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Proof-question-and-computation-of-the-angle-between-curves-at-a-point",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Argument-Principle-Integration",
+  "title": "Recognizing Derivative Relationship in Argument Principle Integration",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Argument-Principle-Integration.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to recognize that the numerator of the integral is the derivative of the denominator while evaluating the integral using the argument principle\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Argument-Principle-Integration.xml (not stated)\nPARAMETER aa | integer -10..10 step 1\nPARAMETER ab | integer 3..6\nPARAMETER bb | one of aa+ab, aa-ab, aa+ab*%i, aa-ab*%i\nPARAMETER cc | integer 2..6\nPART 1 BOX | algebraic\nPART 1 ANSWER | 4*%pi*%i\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Use the argument principle to evaluate \\displaystyle \\oint_{C} {@f_z@} dz , where C is the circle |{…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: It is meant to evaluate a contour integral with the argument principle by reading the integrand as a logarithmic derivative; the integrand shown is z/(z^2 + a).\nDESCRIPTION: The student is asked to use the argument principle to evaluate the closed integral of z/(z^2 + a) around the circle |z| = 2, with the same hint as its sibling question. One algebraic box.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: `aa`, an integer from -10 to 10, sets the integrand. `ab`, `bb`, `cc`, `fz` and `dfz` are computed but never shown.\nANSWER TESTS: The key is 4*%pi*%i in every variant, in any equivalent form.\nFEEDBACK: A wrong answer gets no message. The worked solution is copied from the sibling question. It speaks of a double zero at a and concludes 4 pi i. It uses `df_z`, which is never defined, so the name is shown instead of a derivative.\nKEYWORDS: argument principle, logarithmic derivative, zeros and poles with multiplicity, contour integrals, circles in the complex plane, argument principle, contour integral, logarithmic derivative, zeros, poles, multiplicity, circle, complex analysis\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Argument-Principle-Integration",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Integration-by-Argument-Principle",
+  "title": "Recognizing Derivative Relationship in Integration by Argument Principle",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Integration-by-Argument-Principle.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to recognize that the numerator of the integral is the derivative of the denominator while evaluating the integral using the argument principle\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Integration-by-Argument-Principle.xml (not stated)\nPARAMETER aa | (rand_with_step(2,9,1))^2\nPARAMETER pole_z | integer 2..7, not sol1\nPART 1 BOX | algebraic\nPART 1 ANSWER | (n0-np)*pi*%i\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Use the argument principle to evaluate \\displaystyle \\oint_{C} {@fz@} dz , where C is the circle |z|…",
+  "fingerprint": [
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student evaluates the integral of z/(z^2 + a) around |z| = R by writing the integrand as half of f'/f with f = z^2 + a, and counting the zeros of f inside the circle.\nDESCRIPTION: The student evaluates the closed integral of z/(z^2 + a) around the circle |z| = R using the argument principle. a is a perfect square and R an integer. One algebraic box takes the value.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: s runs from 2 to 9 and a = s^2. The radius R runs from 2 to 7 and is never equal to s, so the zeros ±s i never lie on the circle. Both zeros are inside when s < R, and neither is inside otherwise.\nANSWER TESTS: 2πi if s < R, otherwise 0, in any equivalent form.\nFEEDBACK: A wrong answer gets no message. The worked solution writes the integrand as ½ (z^2 + a)'/(z^2 + a) and states the argument principle. It finds the zeros ±s i and says whether each is inside the circle. It then sets N0 = 2 or 0 and Np = 0 and gives πi(N0 - Np).\nKEYWORDS: argument principle, logarithmic derivative, zeros of a quadratic, modulus of a complex number, contour integration, argument principle, contour integral, logarithmic derivative, zeros inside a circle, imaginary roots, complex analysis\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Recognizing-Derivative-Relationship-in-Integration-by-Argument-Principle",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Simplifying-a-Complex-Number-and-Expressing-it-in-Standard-Form",
+  "title": "Simplifying a Complex Number and Expressing it in Standard Form",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Simplifying-a-Complex-Number-and-Expressing-it-in-Standard-Form.xml",
+  "rows": "GOAL | (the authors' description, for now) This question involves simplifying a complex number and expressing it in the form \\(a+bi\\). You need to perform the calculations and combine the terms involving imaginary unit \\(i\\) to obtain the simplified form of the given complex number.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Simplifying-a-Complex-Number-and-Expressing-it-in-Standard-Form.xml (not stated)\nPARAMETER a | 1-rand(18)\nPARAMETER b | integer 0..8\nPARAMETER c | integer 0..5\nPARAMETER d | integer 0..13\nPARAMETER e | integer 2..4\nPARAMETER f | integer 0..4\nPARAMETER g | integer 2..6\nPARAMETER h | integer 0..2\nPART 1 BOX | algebraic\nPART 1 ANSWER | ratsimp(expr)\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Simplify and write in the form a+bi the following complex number z={@a@}i^{@e@} + {@b@}i^{@f@} - {@c…",
+  "fingerprint": [
+   "ratsimp",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student reduces a sum of integer multiples of powers of i to the form a + bi.\nDESCRIPTION: The student simplifies z = a i^e + b i^f - c i^g + d i^h + cg (for example -16i^3 + 7i^0 - 0i^6 + 9i^2 + 0) and writes it as a + bi in one algebraic box. A hint reminds that i = sqrt(-1) and says to type it as %i.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: a is -16 to 1, b is 0 to 8, c is 0 to 5 and d is 0 to 13. The powers are e from 2 to 4, f from 0 to 4, g from 2 to 6 and h from 0 to 2. The last term is the product c·g.\nANSWER TESTS: The simplified value `ta`, in any algebraically equivalent form. The a + bi form is not checked.\nFEEDBACK: A wrong answer gets \"Check your simplification!!\". The worked solution tells the student to reduce the powers and collect real and imaginary parts. It then shows the expression, the answer with sqrt(-1) in place of i, and the answer.\nKEYWORDS: powers of the imaginary unit, real and imaginary parts, standard form a+bi, imaginary unit, powers of i, simplify, standard form, real part, imaginary part, complex number\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Simplifying-a-Complex-Number-and-Expressing-it-in-Standard-Form",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Understanding-Liouville-s-Theorem-and-Its-Proof",
+  "title": "Understanding Liouville's Theorem and Its Proof",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Understanding-Liouville-s-Theorem-and-Its-Proof.xml",
+  "rows": "GOAL | (the authors' description, for now) This question requires the student to complete the proof of Liouville's Theorem by filling in the gaps, demonstrating a solid grasp of complex analysis concepts like Cauchy's Integral Formula and contour integration.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Understanding-Liouville-s-Theorem-and-Its-Proof.xml (not stated)\nPARAMETER ta2 | random_permutation([[0,false,\"induction hypothesis\"],[1,true,\"triangle inequalities\"],[2,false,\"Cauchy-Riemann inequality\"],[3,false,\"Cauchy Integral theorem\"],[4,false,\"assumption on boundedness\"]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | f(z)/(z-z_0)^(k+1)\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | dropdown\nPART 2 ACCEPT | the right option\nPART 3 BOX | algebraic\nPART 3 ANSWER | abs(z)^n*M\nPART 3 ACCEPT | any equivalent form\nPART 4 BOX | algebraic\nPART 4 ANSWER | k!*M*((r+ | z_0 | )^n)/(r^k)\nPART 4 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Below is a statement of Liouville's theorem, and a proof. Fill in the gaps in the proof below. Notes…",
+  "fingerprint": [
+   "f",
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "rand:random_permutation",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student fills the missing steps of the Cauchy-estimate proof that an entire function bounded by M|z|^n for large |z| is a polynomial of degree at most n.\nDESCRIPTION: The question shows the generalised Liouville theorem and its proof with four gaps:\n1. the integrand in Cauchy's formula for the k-th derivative (algebraic);\n2. the inequality used next (dropdown of five);\n3. the bound on |f(z)| inside the integral (algebraic; the student types abs(z) and z_0);\n4. the final estimate k! M (r + |z_0|)^n / r^k (algebraic).\nSTRUCTURE: Four independent gaps, shown at once, each with its own tree.\nRANDOMIZATION: Only the order of the dropdown options is shuffled.\nANSWER TESTS: Gap 1: f(z)/(z - z_0)^(k+1). Gap 2: \"triangle inequalities\". Gap 3: abs(z)^n*M. Gap 4: k!*M*(r+abs(z_0))^n/r^k. The algebraic gaps accept any equivalent form.\nFEEDBACK: The gaps are only marked right or wrong, without messages. The worked solution writes out the full chain of inequalities with the gaps filled in.\nKEYWORDS: Cauchy integral formula for derivatives, triangle inequality for integrals, entire functions, Cauchy estimates, arc length, Liouville theorem, entire function, Cauchy estimate, Cauchy integral formula, polynomial, triangle inequality, proof completion\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Understanding-Liouville-s-Theorem-and-Its-Proof",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Using-Matrices-to-find-the-inverse-of-the-composition-of-a-complex-number",
+  "title": "Using Matrices to find the inverse of the composition of  a complex number",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Using-Matrices-to-find-the-inverse-of-the-composition-of-a-complex-number.xml",
+  "rows": "GOAL | (the authors' description, for now) Using Matrices to find the inverse of the composition of a complex number.\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Using-Matrices-to-find-the-inverse-of-the-composition-of-a-complex-number.xml (not stated)\nPARAMETER a1 | integer 1..8\nPARAMETER b1 | integer -8..8, not 0, a1\nPARAMETER c1 | integer 1..5\nPARAMETER d1 | integer -8..8, not 0, a1, b1, c1\nPARAMETER a2 | integer 2..8\nPARAMETER b2 | integer -8..8, not 0, a1, b1, c1, a2\nPARAMETER c2 | integer 1..10\nPARAMETER d2 | integer 2..8\nPART 1 BOX | algebraic\nPART 1 ANSWER | ratsimp(sol)\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Suppose \\displaystyle S(z) = {@sz@} and \\displaystyle T (z) = {@tz@} . Use matrices to find \\display…",
+  "fingerprint": [
+   "invert",
+   "matrix",
+   "ratsimp",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student computes S^(-1)(T(z)) for two linear fractional maps by inverting and multiplying their coefficient matrices.\nDESCRIPTION: Given S(z) = (a1 z + b1 i)/(c1 i z + d1) and T(z) = (a2 z + b2)/(c2 z + d2), the student uses matrices to find S^(-1)(T(z)) and enters it as a rational function of z in one algebraic box.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: a1 is 1 to 8. b1 is -8 to 8, not 0 and not a1. c1 is 1 to 5. d1 is -8 to 8, not 0, a1, b1 or c1. a2 is 2 to 8. b2 is -8 to 8, not 0, a1, b1, c1 or a2. c2 is 1 to 10. d2 is 2 to 8.\nANSWER TESTS: The map whose matrix is S^(-1)·T, written as a fraction in z, in any equivalent form.\nFEEDBACK: A wrong answer gets no message. The worked solution writes the two matrices, the inverse of S, their product and the resulting map.\nKEYWORDS: linear fractional transformations, 2 by 2 matrices, matrix inverse, matrix product, composition of maps, Mobius transformation, linear fractional transformation, matrix, inverse, composition, complex function\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Using-Matrices-to-find-the-inverse-of-the-composition-of-a-complex-number",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/Vector-Field-Operations",
+  "title": "Vector Field Operations",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/Vector-Field-Operations.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/Vector-Field-Operations.xml (not stated)\nPARAMETER a | one of -2, -1, 1, 2, 3\nPARAMETER b | integer 1..5\nPARAMETER c | integer 1..5\nPART 1 BOX | algebraic\nPART 1 ANSWER | factor(div_F)\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX ans2 | algebraic\nPART 2 ANSWER ans2 | ta2[1]\nPART 2 ACCEPT ans2 | any equivalent form\nPART 2 BOX ans3 | algebraic\nPART 2 ANSWER ans3 | ta2[2]\nPART 2 ACCEPT ans3 | any equivalent form\nPART 2 BOX ans4 | algebraic\nPART 2 ANSWER ans4 | ta2[3]\nPART 2 ACCEPT ans4 | any equivalent form",
+  "words": false,
+  "description": "Given a vector field \\mathbf{F}=({@x1@})\\;\\mathbf{i}+({@y1@})\\;\\mathbf{j}+({@z1@})\\;\\mathbf{k} evalu…",
+  "fingerprint": [
+   "diff",
+   "factor",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student computes the divergence and the curl of a polynomial vector field in x, y and z.\nDESCRIPTION: Given F = (b x + a x z^c) i + (a x y) j + (b y^c z) k, the student enters (a) div F in one algebraic box and (b) the three components of curl F in three algebraic boxes, as the i, j and k components.\nSTRUCTURE: Two parts shown together. The three curl boxes are marked together, all or nothing.\nRANDOMIZATION: a is one of -2, -1, 1, 2, 3. b and c are each 1 to 5.\nANSWER TESTS: div F = b + a z^c + a x + b y^c. curl F = (b c y^(c-1) z, a c x z^(c-1), a y). Any equivalent form.\nFEEDBACK: The answers are only marked right or wrong, without messages. The worked solution gives the dot-product and cross-product definitions and the results.\nKEYWORDS: partial derivatives, divergence, curl, vector fields, vector field, divergence, curl, partial derivatives, vector calculus, del operator\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/Vector-Field-Operations",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/WK4-Question-1-Find-gradient-of-scalar-function",
+  "title": "WK4 Question 1 Find gradient of scalar function",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/WK4-Question-1-Find-gradient-of-scalar-function.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/WK4-Question-1-Find-gradient-of-scalar-function.xml (not stated)\nPARAMETER n | integer 1..5\nPARAMETER m | integer 1..5\nPARAMETER pt1 | integer -5..5 step 1\nPARAMETER pt2 | integer -5..5 step 1\nPARAMETER pt3 | integer -5..5 step 1\nPART 1 BOX | algebraic\nPART 1 ANSWER | ev(dotproduct(grad_f,ijk), simp)\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | ev(dotproduct(val_gradf,ijk),simp)\nPART 2 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "1. Find the gradient of the scalar function \\phi (x,y,z)={@f(x,y,z)@} at the point (x,y,z) . Hint: \\…",
+  "fingerprint": [
+   "diff",
+   "dotproduct",
+   "matrix",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student finds the gradient of a polynomial scalar field, then its value at a given point.\nDESCRIPTION: Given φ(x,y,z) = 3x^n y - y^m z, the student enters (1) ∇φ as a combination of i, j and k, and (2) ∇φ at a given integer point. Each answer goes in one algebraic box. A hint says the answer takes the form \"x·i + y·j + z·k\".\nSTRUCTURE: Two parts shown together. Part 2 is marked against its key alone, not against the student's part 1.\nRANDOMIZATION: n and m are each 1 to 5. The point's coordinates are each -5 to 5.\nANSWER TESTS: Part 1: 3n x^(n-1) y i + (3x^n - m y^(m-1) z) j - y^m k. Part 2: the same evaluated at the point. Any equivalent form.\nFEEDBACK: The answers are only marked right or wrong, without messages. The worked solution gives the definition of the gradient and the two results.\nKEYWORDS: partial derivatives, gradient, unit vectors i j k, evaluation at a point, gradient, scalar field, partial derivatives, del, vector calculus, point evaluation\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/WK4-Question-1-Find-gradient-of-scalar-function",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/WK4-question-2Find-gradient-scalar-function",
+  "title": "WK4 question 2Find gradient scalar function",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/WK4-question-2Find-gradient-scalar-function.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/WK4-question-2Find-gradient-scalar-function.xml (not stated)\nPARAMETER n | integer 1..5\nPARAMETER m | integer 1..5\nPARAMETER aa | integer -5..5, not 0\nPARAMETER bb | integer -5..5, not 0\nPARAMETER pt1 | integer -5..5 step 1\nPARAMETER pt2 | integer -5..5 step 1\nPARAMETER pt3 | integer -5..5 step 1\nPARAMETER ax | integer -5..5, not 0\nPARAMETER ay | integer -5..5, not 0\nPARAMETER az | integer -5..5, not 0\nPART 1 BOX | algebraic\nPART 1 ANSWER | ev(dotproduct(matx_u,val_gradf),simp)\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Find the directional derivative of \\phi (x,y,z)={@f(x,y,z)@} at the point ({@pt1@}, {@pt2@}, {@pt3@}…",
+  "fingerprint": [
+   "diff",
+   "dotproduct",
+   "matrix",
+   "ordergreat",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student computes the directional derivative of a scalar field at a point in the direction of a given vector.\nDESCRIPTION: Given φ(x,y,z) = p x^n y z + q x z^m, a point and a direction vector u_x i + u_y j + u_z k, the student enters ∇φ(point) · u in one algebraic box.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: n and m are each 1 to 5. p, q and the three direction components are each nonzero integers from -5 to 5. The point's coordinates are each -5 to 5.\nANSWER TESTS: The key `ta`, in any equivalent form.\nFEEDBACK: A wrong answer gets no message. The worked solution computes ∇φ and its value at the point, then the unit vector, then the dot product.\nKEYWORDS: gradient, partial derivatives, unit vector, dot product, directional derivative, directional derivative, gradient, unit vector, dot product, scalar field, vector calculus\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/WK4-question-2Find-gradient-scalar-function",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/WK5-Find-curl",
+  "title": "WK5 Find curl",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/WK5-Find-curl.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/WK5-Find-curl.xml (not stated)\nPARAMETER aa | integer -5..5, not 0\nPARAMETER bb | integer -5..5, not 0\nPARAMETER cc | integer -5..5, not 0\nPART 1 BOX | algebraic\nPART 1 ANSWER | bb\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | cc\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | aa\nPART 3 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Find the constants a, b and c so that \\vec{v} =\\left( {@vx@} \\right) \\cdot i +&nbsp; \\left( {@vy@} \\…",
+  "fingerprint": [
+   "diff",
+   "dotproduct",
+   "matrix",
+   "ordergreat",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand_with_prohib",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student chooses three constants so that a linear vector field has zero curl.\nDESCRIPTION: Given v = (x + r y + a z) i + (b x - 3y + p z) j + (q x + c y + 2z) k with the integers p, q and r shown, the student finds a, b and c so that v is irrotational. Each goes in its own algebraic box.\nSTRUCTURE: Three independent boxes shown together.\nRANDOMIZATION: `aa`, `bb` and `cc` are each nonzero integers from -5 to 5.\nANSWER TESTS: a = `bb`, b = `cc` and c = `aa`, each an integer in any equivalent form.\nFEEDBACK: The answers are only marked right or wrong, without messages. The worked solution sets each component of curl v (c - p, a - q, b - r) to zero and reads off the constants.\nKEYWORDS: curl, partial derivatives, irrotational fields, simple linear equations, irrotational, curl, vector field, constants, conservative field, partial derivatives\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/WK5-Find-curl",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/integration",
+  "title": "integration",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/integration.xml",
+  "rows": "GOAL | (the authors' description, for now) [Actual question description]\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/integration.xml (not stated)\nPARAMETER a1 | integer 1..9 step 1\nPARAMETER a2 | integer 1..9 step 1\nPARAMETER lower_limit | integer 1..5\nPARAMETER upper_limit | lower_limit+rand(5)+1\nPART 1 BOX | algebraic\nPART 1 ANSWER | decimalplaces(ratsimp(bb),4)\nPART 1 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "\\displaystyle \\int_{@lower_limit@}^{@upper_limit@} {@aa@}\\, dx",
+  "fingerprint": [
+   "cos",
+   "int",
+   "ratsimp",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student evaluates a definite integral of a squared, scaled cosine between two integer limits.\nDESCRIPTION: The student sees only the integral from l to u of (p cos(q x))^2 dx and one algebraic box, with no instruction about the form or decimal places of the answer.\nSTRUCTURE: One part, one box.\nRANDOMIZATION: p and q are each 1 to 9. The lower limit l is 1 to 5 and the upper limit u is 1 to 5 above it.\nANSWER TESTS: The key is `ta`, the value rounded to 4 decimal places, compared with AlgEquiv.\nFEEDBACK: A wrong answer gets no message. The worked solution states only that the integral equals the key.\nKEYWORDS: definite integrals, trigonometric identities, double-angle formula, decimal approximation, definite integral, cosine squared, trigonometric integral, double angle, numerical value\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/integration",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/line-int-polynomial-2",
+  "title": "line int - polynomial 2",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/line-int-polynomial-2.xml",
+  "rows": "MARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/line-int-polynomial-2.xml (not stated)\nPARAMETER aa | integer -1..1 step 1\nPARAMETER ab | integer -5..5, not 0\nPARAMETER ac | integer -3..3, not 0\nPARAMETER ad | integer 1..5\nPARAMETER ll | integer -2..2 step 1\nPARAMETER ul | ll+1+rand(3)\nPART 1 BOX | algebraic\nPART 1 ANSWER | f_zt\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | algebraic\nPART 2 ANSWER | dzt\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | algebraic\nPART 3 ANSWER | simplify(integrate(integrant, t, ll, ul))\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 2\nPART 3 MISTAKE | simplify(integrate(s_integrant, t, ll, ul)) | 0.5",
+  "words": false,
+  "description": "Evaluate the integral \\int_{C}({@f(z)@})\\;dz where C is the curve given by x(t)={@xt@} and y(t)={@yt…",
+  "fingerprint": [
+   "diff",
+   "expand",
+   "integrate",
+   "simplify",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:rand_with_prohib",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student evaluates the integral of a linear function of z along a parametrised curve: substitute z(t), differentiate z(t), then integrate in t.\nDESCRIPTION: The question gives f(z) = pz + q and a curve x(t) = a t^2 + q t, y(t) = p t + d for ll <= t <= ul. The student enters f(z(t)), then z'(t), then the value of the integral from ll to ul of f(z(t)) z'(t) dt, each in an algebraic box. The value is a complex number.\nSTRUCTURE: Three parts shown at once, each with its own tree. Part 3 is marked against the key and also against the integral of the student's own product `ans1*ans2` (follow-through).\nRANDOMIZATION: `aa` is -1, 0 or 1. `ab` is a nonzero integer from -5 to 5. `ac` is a nonzero integer from -3 to 3. `ad` is 1 to 5. The lower limit `ll` is -2 to 2 and the upper limit `ul` is 1 to 3 above it.\nANSWER TESTS: Part 1: `f_zt`. Part 2: `dzt` = x'(t) + i y'(t). Part 3: `ta3`, the exact integral. Each in any equivalent form, with floats refused.\nFEEDBACK: A wrong part 1 is reminded that z = x + iy with the given x(t) and y(t). A wrong part 2 is shown z(t) and z'(t), which gives the answer away. Part 3 has three outcomes. A value that equals the integral of the student's own wrong product gets 0.5 and a message saying so. A value that matches neither gets 0 and \"check your steps\". A value that matches the key but not the student's own product also gets 0. The worked solution writes out the integrand and its integral.\nKEYWORDS: complex line integrals, parametrisation of curves, derivative of z(t), definite integrals, complex arithmetic, contour integral, line integral, parametrisation, complex function, derivative, definite integral, curve\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/line-int-polynomial-2",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/proving-Use-the-principle-of-mathematical-induction-to-show-that-2n",
+  "title": "proving Use the principle of mathematical induction to show that 2n",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/proving-Use-the-principle-of-mathematical-induction-to-show-that-2n.xml",
+  "rows": "GOAL | (the authors' description, for now) Given a set of natural numbers, need to prove it using mathematical induction\nMARKING | penalty 0.1; partial credit for named mistakes\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/proving-Use-the-principle-of-mathematical-induction-to-show-that-2n.xml (not stated)\nPART 1 BOX | algebraic\nPART 1 ANSWER | 1\nPART 1 ACCEPT | any equivalent form\nPART 1 MISTAKE | ans2 = 2 | 0.5\nPART 2 BOX | algebraic\nPART 2 ANSWER | 2\nPART 2 ACCEPT | any equivalent form\nPART 2 MISTAKE | 2 | 0.5\nPART 3 BOX | boolean\nPART 3 ACCEPT | the right option\nPART 4 BOX | algebraic\nPART 4 ANSWER | (k+3)*(k+2)!\nPART 4 ACCEPT | any equivalent form\nPART 5 BOX | algebraic\nPART 5 ANSWER | 2*(2^k)\nPART 5 ACCEPT | any equivalent form\nPART 5 MISTAKE | ans5a = ta4 | 0.5\nPART 6 BOX | algebraic\nPART 6 ANSWER | ta4\nPART 6 ACCEPT | any equivalent form\nPART 6 MISTAKE | ta4 | 0.5\nPART 7 BOX | algebraic\nPART 7 ANSWER | 2^(k+1)<(k+2)!\nPART 7 ACCEPT | any equivalent form\nPART 8 BOX | boolean\nPART 8 ACCEPT | the right option",
+  "words": false,
+  "description": "Consider the following proposition, and fill in the blanks in its proof. Proposition: Use the princi…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:boolean",
+   "test:AlgEquiv",
+   "boxes:8"
+  ],
+  "plan": "GOAL: The student completes an induction proof that 2^n < (n+2)! for all integers n >= 0.\nDESCRIPTION: The question defines P(n): 2^n < (n+2)! and gives the proof with gaps.\n- Base case: 2^0 = [ ] < [ ] = (0+2)!, then \"P(0) is [true/false]\".\n- Induction step: (k+3)! = [ ]; then 2^(k+1) = [ ] < [ ] by the induction hypothesis; then \"Therefore\" [an inequality]; then \"P(k+1) is [true/false]\".\nThe algebraic boxes show syntax hints such as \"(?)*(?)!\", \"?*(2)^?\" and \"? < ?\".\nSTRUCTURE: Six trees, all shown at once. The two base-case boxes share a tree worth 0.5 each, and the second half is checked only if the first box is right. The pair 2·2^k < (k+3)(k+2)! works the same way.\nRANDOMIZATION: None: the values are fixed.\nANSWER TESTS: The keys, all compared with AlgEquiv, are:\n- base case: 1 and 2, then true;\n- (k+3)! = (k+3)(k+2)!;\n- 2^(k+1) = 2·2^k < (k+3)(k+2)!;\n- the \"Therefore\" box: 2^(k+1) < (k+2)!;\n- P(k+1): true.\nFEEDBACK: There are only scores, no messages. The worked solution writes out the whole proof.\nKEYWORDS: mathematical induction, factorials, powers of 2, inequalities, induction, proof, factorial, inequality, base case, inductive step, powers of two\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/proving-Use-the-principle-of-mathematical-induction-to-show-that-2n",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/proving-by-contradiction-of-an-irrational-number",
+  "title": "proving by contradiction of an irrational number",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/proving-by-contradiction-of-an-irrational-number.xml",
+  "rows": "GOAL | (the authors' description, for now) Given a irrational number, need to prove it by contradiction\nMARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/proving-by-contradiction-of-an-irrational-number.xml (not stated)\nPARAMETER d | one of 2, 3, 5, 7, 11\nPARAMETER ta1 | random_permutation([[\"rational\", true],[\"irrational\", false],[\"with radical\", false],[\"without radical\", false]])\nPARAMETER ta2 | random_permutation([[\"belongs\", true],[\" does not belong\", false]])\nPARAMETER ta3 | random_permutation([[\"exists\", true],[\"forall\", false]])\nPARAMETER ta6 | random_permutation([[\"prime number\", true],[\"natural number\", false],[\"coprime number\", false],[\"integer\", false]])\nPARAMETER ta7 | random_permutation([[\"divides p\", true],[\"does not divide p\", false]])\nPARAMETER ta9 | random_permutation([[\"a contradiction\", true],[\"contraposition\", false],[\"induction\", false],[\"true statement\", false]])\nPARAMETER ta10 | random_permutation([[\"Direct proof\", false],[\"Proof by contradiction\", true],[\"Proof by contraposition\", false],[\"Proof of equivalence\", false],[\"Mistake in proof\", false]])\nPARAMETER ta11 | random_permutation([[\"1\", false],[\"2\", true],[\"3\", false],[\"4\", false],[\"5\", false],[\"6\", false]])\nPARAMETER ta13 | random_permutation([[\"3, 4, 5\", true],[\"2, 4, 5\", false],[\"3, 5, 6\", false],[\"1, 3, 4\", false],[\"1, 4, 5\", false],[\"2, 5, 6\", false]])\nPART 1 BOX | dropdown\nPART 1 ACCEPT | the right option\nPART 2 BOX | dropdown\nPART 2 ACCEPT | the right option\nPART 3 BOX | dropdown\nPART 3 ACCEPT | the right option\nPART 4 BOX | boolean\nPART 4 ACCEPT | the right option\nPART 5 BOX | dropdown\nPART 5 ACCEPT | the right option\nPART 6 BOX | boolean\nPART 6 ACCEPT | the right option\nPART 7 BOX | dropdown\nPART 7 ACCEPT | the right option\nPART 8 BOX | dropdown\nPART 8 ACCEPT | the right option\nPART 9 BOX | algebraic\nPART 9 ANSWER | d*q^2=p^2\nPART 9 ACCEPT | any equivalent form\nPART 10 BOX | algebraic\nPART 10 ANSWER | d\nPART 10 ACCEPT | any equivalent form\nPART 11 BOX | dropdown\nPART 11 ACCEPT | the right option\nPART 12 BOX | dropdown\nPART 12 ACCEPT | the right option\nPART 13 BOX | algebraic\nPART 13 ANSWER | q^2=d*k^2\nPART 13 ACCEPT | any equivalent form\nPART 14 BOX | dropdown\nPART 14 ACCEPT | the right option",
+  "words": false,
+  "description": "Consider the following proposition, and fill in the blanks in its proof. Then answer the comprehensi…",
+  "fingerprint": [
+   "mcq_correct",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:boolean",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:random_permutation",
+   "boxes:14"
+  ],
+  "plan": "GOAL: The student completes a proof by contradiction that the square root of a small prime d is irrational, then answers questions about how the proof is built.\nDESCRIPTION: The student is shown the proposition \"sqrt(d) is irrational\", two recalled facts (Def_1: the definition of a rational number p/q with q not 0; Def_2: if a prime a divides b^2 then a divides b) and a six-step proof with blanks. The blanks are: what the negation says sqrt(d) is (dropdown: rational, irrational, with radical, without radical); whether sqrt(d) belongs or does not belong to Q and the quantifier on the pair (p, q) (two dropdowns: belongs / does not belong, exists / forall); the equation obtained by squaring, typed as an equation (hint \"p^2=?\", answer p^2 = d q^2); the number that divides p^2 (typed, d); the property of d used and what follows (dropdowns: prime number / natural number / coprime number / integer, and divides p / does not divide p); the equation after substituting p = d k and cancelling d (typed, q^2 = d k^2); and what the assumption turns out to be (dropdown: a contradiction, contraposition, induction, true statement). Five comprehension questions follow: the type of proof (dropdown of five), the step where Def_1 is used (dropdown 1 to 6), whether choosing (p, q) in N^2 still uses Def_1 (true/false), the steps where Def_2 is used (dropdown of six triples of step numbers), and true or false \"the sum, the product of two irrational numbers is irrational\". Fourteen boxes in all, all shown at once.\nSTRUCTURE: One page, all parts shown together and marked independently; no part is marked from another part's answer. Twelve trees: `prt2` marks the two dropdowns of step 2 together (`ans2` then `ans3`) and `prt6` the two of step 4 (`ans6` then `ans7`); every other tree marks one box. The trees `prt2` and `prt6` carry no weight line and so appear to weigh 1 each, while the other ten weigh 0.5.\nRANDOMIZATION: d is drawn from 2, 3, 5, 7, 11 and r = sqrt(d). The options of every dropdown are shuffled (`ta1`, `ta2`, `ta3`, `ta6`, `ta7`, `ta9`, `ta10`, `ta11`, `ta13`); the correct option is the same in every variant.\nANSWER TESTS: Dropdowns: the one correct option: \"rational\", \"belongs\", \"exists\", \"prime number\", \"divides p\", \"a contradiction\", \"Proof by contradiction\", step \"2\", steps \"3, 4, 5\". The typed equation `ans4` must be algebraically equivalent to d*q^2 = p^2 (any equivalent form of the equation); `ans5` must equal d; `ans8` must be equivalent to q^2 = d*k^2. The two true/false boxes: true for whether Def_1 is used with (p, q) in N^2, false for the sum/product claim.\nFEEDBACK: No mistake is recognised by name: each tree only gives right or wrong. In `prt2` and `prt6` the first dropdown right earns half and the second right the other half; if the first is wrong the tree stops at 0 without checking the second. Penalty 0.1 per extra attempt. A worked solution after the attempt writes out the whole proof with the blanks filled and answers the five comprehension questions.\nKEYWORDS: rational and irrational numbers, proof by contradiction, divisibility by a prime, greatest common divisor, quantifiers, irrational, square root, prime, proof by contradiction, divisibility, rational number, gcd, proof comprehension\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/proving-by-contradiction-of-an-irrational-number",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:complex-numbers/STACK-for-Complex-Numbers/proving-the-set-of-integers-using-disproving-by-counterexamples",
+  "title": "proving the set of integers using disproving by counterexamples.",
+  "kind": "open",
+  "topic": "STACK for complex numbers",
+  "licence": "not stated",
+  "source": "complex-numbers/top/STACK-for-Complex-Numbers/proving-the-set-of-integers-using-disproving-by-counterexamples.xml",
+  "rows": "GOAL | (the authors' description, for now) Given a set of natural numbers, need to prove it using mathematical induction\nMARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | complex-numbers/top/STACK-for-Complex-Numbers/proving-the-set-of-integers-using-disproving-by-counterexamples.xml (not stated)\nPARAMETER divisor | one of 2, 3, 5, 7\nPARAMETER ta1 | random_permutation([[\"Proof by contradiction\", false], [\"Proof by counter-example\", true], [\"Proof by induction\", false]])\nPART 1 BOX | algebraic\nPART 1 ANSWER | expr(ta_n1)\nPART 1 ACCEPT | any equivalent form\nPART 1 MISTAKE | expr(ans_n1) = ans_expr1 | 0\nPART 1 MISTAKE | 0 | 0.5\nPART 1 MISTAKE | ans_select1 = mcq_correct(ta_select1)[1] | 0.5\nPART 2 BOX | algebraic\nPART 2 ANSWER | expr(ta_n2)\nPART 2 ACCEPT | any equivalent form\nPART 2 MISTAKE | expr(ans_n2) = ans_expr2 | 0\nPART 2 MISTAKE | 0 | 0\nPART 2 MISTAKE | ans_select2 = mcq_correct(ta_select2)[1] | 0.5\nPART 3 BOX | algebraic\nPART 3 ANSWER | if divisor=2 then 2 else (if divisor=3 then 3 else (if divisor=5 then 1 else 7))\nPART 3 ACCEPT | any equivalent form\nPART 3 MISTAKE | ans_expr1 | 0\nPART 3 MISTAKE | mod(ans_expr1, divisor) = 0 | 0.5\nPART 3 MISTAKE | ans_select1 = mcq_correct(ta_select1)[1] | 0.5\nPART 4 BOX | algebraic\nPART 4 ANSWER | if divisor=2 then 1 else (if divisor=3 then 1 else (if divisor=5 then 4 else 6))\nPART 4 ACCEPT | any equivalent form\nPART 4 MISTAKE | ans_expr2 | 0\nPART 4 MISTAKE | mod(ans_expr2, divisor) = 0 | 0\nPART 4 MISTAKE | ans_select2 = mcq_correct(ta_select2)[1] | 0.5\nPART 5 BOX | dropdown\nPART 5 ACCEPT | the right option\nPART 6 BOX | dropdown\nPART 6 ACCEPT | the right option\nPART 7 BOX | algebraic\nPART 7 ANSWER | true\nPART 7 ACCEPT | any equivalent form\nPART 7 FOLLOWS | part 5\nPART 7 MISTAKE | expr(ans_n1) = ans_expr1 | 0\nPART 7 MISTAKE | mod(ans_expr1, divisor) = 0 | 0.5\nPART 7 MISTAKE | ans_select1 = mcq_correct(ta_select1)[1] | 0.5\nPART 8 BOX | algebraic\nPART 8 ANSWER | true\nPART 8 ACCEPT | any equivalent form\nPART 8 FOLLOWS | part 6\nPART 8 MISTAKE | expr(ans_n2) = ans_expr2 | 0\nPART 8 MISTAKE | mod(ans_expr2, divisor) = 0 | 0\nPART 8 MISTAKE | ans_select2 = mcq_correct(ta_select2)[1] | 0.5",
+  "words": false,
+  "description": "Prove or disprove the following statement. Statement: For all positive integers n , the expression {…",
+  "fingerprint": [
+   "mcq_correct",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "rand:rand",
+   "rand:random_permutation",
+   "boxes:8"
+  ],
+  "plan": "GOAL: The student disproves the claim \"for all positive integers n, 2^n + 4n^2 + n - 2 is divisible by d\" by giving one example and one counterexample and saying what each lets one conclude.\nDESCRIPTION: The statement \"for all positive integers n, 2^n + 4n^2 + n - 2 is divisible by d\" is given, with d a small prime. Two questions follow, each answered with Yes/No buttons: can you find a positive n for which the expression is divisible by d, and can you find one for which it is not? Pressing Yes reveals an example line: the student types a value of n, types the value the expression takes there, and picks from a dropdown what this lets one conclude (\"that the statement is true\", \"that the statement is false\", \"nothing about the truth of the statement\"). The buttons write true or false into a hidden typed box. So each half has a yes/no answer, two typed numbers and one dropdown.\nSTRUCTURE: Two halves shown together, each marked by two trees: `prtyn1` and `prtyn2` mark the Yes/No answers; `prt1` and `prt2` mark the example lines. Within `prt1` and `prt2` the marking is chained: the yes/no answer must be right, then the typed value must equal the expression evaluated at the student's own n, then its divisibility is checked, then the conclusion. So the student's own n is used, not a fixed one.\nRANDOMIZATION: d is drawn from 2, 3, 5, 7. The model answers depend on d: n = 2, 3, 1, 7 for the divisible example (values 20, 45, 5, 329) and n = 1, 1, 4, 6 for the counterexample (values 5, 5, 82, 212). The expression is fixed.\nANSWER TESTS: Both Yes/No answers: true (Yes). Example: any n whose value the student computes correctly and which d divides; conclusion \"nothing about the truth of the statement\". Counterexample: any n whose value the student computes correctly and which d does not divide; conclusion \"that the statement is false\". Values are compared by algebraic equivalence with the expression evaluated at the student's n.\nFEEDBACK: Answering No gets 0 with a message that such integers do exist. A miscomputed value gets 0 for the whole line, with a message showing the true value at the student's n. For the example, a value d does not divide gets 0 with a message saying so; a correct divisible value earns 0.5 and the right conclusion the other 0.5, with a message that one case proves nothing about all n when the conclusion is wrong. For the counterexample, a value d divides gets 0 with a message saying so; a non-divisible value earns 0.5 and \"statement is false\" the other 0.5, with a message that one counterexample makes the claim false. Penalty 0.1. A worked solution after the attempt gives the model n, value and conclusion for both halves.\nKEYWORDS: divisibility, remainders, counterexamples, universal statements, evaluating expressions, counterexample, divisibility, disprove, universal statement, integers, example, prime divisor\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "STACK-for-Complex-Numbers/proving-the-set-of-integers-using-disproving-by-counterexamples",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ }
+]

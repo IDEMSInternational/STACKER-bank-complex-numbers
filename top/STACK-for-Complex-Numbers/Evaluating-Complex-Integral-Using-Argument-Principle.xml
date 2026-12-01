@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Evaluating Complex Integral Using Argument Principle</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> You need to count the number of zeros and poles of the following function \(f\) that are located within a simple closed contour \(C\) taken to be \( |z| = {@r@} \).  </p>
+<br> \(\displaystyle f(z) = {@f_z@} \) 
+<br>What is the number \(N_{0}\) of zeros of \(f \) inside \(C\)? [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+<br>What is the number \(N_{p}\) of poles of \(f\) inside \(C\)? [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+<br> Deduce \(\displaystyle  \oint_C  \frac{f'(z)}{f(z)} dz = \)  [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>\(\displaystyle f(z)= {@f_z@} \)</p>
+<p>Find the zeros of \( f\). </p>
+<p>\( f(z)=0 \Leftrightarrow z= {@z1@}\)  or  \(z= {@z2@}\) or \( z= {@z3@}\)</p>
+<p>Indeed, the numerator of \(f\) reveals the zeros of \(f\)</p>
+<p>Since  \(C\) is taken to be the circle \( |z| = {@r@} \), we obtain;</p>
+<p> <li> \( z = {@z1@}\) (a simple zero) is {@int_not_z1@} of the circle.</li>
+<p> <li> \( z = {@z2@}\) (a zero of order or multiplicity {@expo1@}) is {@int_not_z2@} of the circle.</li>
+<p> <li> \( z = {@z3@}\) (a zero of order or multiplicity {@expo2@}) is {@int_not_z3@} of the circle.</li>
+<p>Therefore, the number \(N_{0}\) of zeros inside \(C\) is taken to be \(N_{0} = {@count_z1@} + {@count_z2@} + {@count_z3@} = {@n0@} \).</p>
+<p>Similarly, inspection of the denominator of \(f\) shows, after factoring \( {@z4_z5@} = {@(z-z4)*(z-z5)@}\), that;
+
+<p> <li> \( z = {@z4@}\) (pole of order \({@expo2@}\) ) is {@int_not_z4@} of the circle.</li>
+<p> <li> \( z = {@z5@}\) (pole of order \({@expo2@}\)) is {@int_not_z5@} of the circle.</li>
+<p> <li> \( z = {@-z3@}\) (pole of order \({@expo3@}\)) is {@int_not_z3p@} of the circle.</li>
+<p> <li> \( z = {@z6@}\) (a zero of order \({@expo4@}\)) is {@int_not_z6@} of the circle.</li>
+<p>Therefore, the number \(N_{p}\) of poles inside \(C\) is taken to be \(N_{p} = {@count_z4@} + {@count_z5@} + {@count_z3p@} +{@count_z6@} = {@np@} \).</p>
+<p>Therefore, 
+<br> \(\begin{align}
+\displaystyle  \oint_C \frac{f'(z)}{f(z)} dz & = 2 \pi i (N_{0} - N_{p}) \\
+&  = 2 \pi i ( {@n0@}-{@np@})\\
+&  = {@ta@}
+\end{align}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining the function f*/
+r: rand_with_step(2,7,1);
+z1: rand_with_prohib(-4,4,[r]);
+z2: rand_with_prohib(7,12,[r]);
+z3: -rand_with_prohib(1,3,[r])*%i;
+a1: rand_with_step(1,4,1);
+b1: rand_with_step(1,4,1);
+while abs(a1+b1*%i)=r do 
+    b1: rand_with_step(1,4,1);
+b1;
+z4: a1+b1*%i;
+a2: rand_with_step(1,4,1);
+b2: -rand_with_step(1,4,1);
+while abs(a1+b2*%i)=r do 
+b2: rand_with_step(1,3,1);
+b2;
+z5: a2+b2*%i;
+z6: -rand_with_prohib(4,8,[r])*%i;
+z4_z5: expand((z-z4)*(z-z5));
+expo1: rand_with_step(4,6,1);
+expo2: rand_with_step(2,4,1);
+expo3: rand_with_step(6,9,1);
+expo4: rand_with_step(4,9,1);
+f_z: ((z-z1)*(z-z2)^expo1*(z-z3)^expo2)/((z4_z5)^expo2*(z+z3)^expo3*(z-z6)^expo4);
+
+
+
+/*Find if a complex number is inside or not a circle*/
+int_not_z1:  if abs(z1)< r then "inside" else "outside";
+int_not_z2:  if abs(z2)< r then "inside" else "outside";
+int_not_z3:  if abs(z3)< r then "inside" else "outside";
+int_not_z4:  if abs(z4)< r then "inside" else "outside";
+int_not_z5:  if abs(z5)< r then "inside" else "outside";
+int_not_z3p:  if abs(-z3)< r then "inside" else "outside";
+int_not_z6:  if abs(z6)< r then "inside" else "outside";
+
+
+/*Count number of zeros*/
+count_z1:  if abs(z1)< r then 1 else 0;
+count_z2:  if abs(z2)< r then expo1 else 0;
+count_z3:  if abs(z3)< r then expo2 else 0;
+n0: count_z1 + count_z2 + count_z3;
+
+count_z4:  if abs(z4)< r then expo2 else 0;
+count_z5:  if abs(z5)< r then expo2 else 0;
+count_z3p:  if abs(-z3)< r then expo3 else 0;
+count_z6:  if abs(z6)< r then expo4 else 0;
+
+np: count_z4 + count_z5 + count_z3p +count_z6;
+
+ta: 2*%pi*%i*(n0-np);
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\( N_{0} = {@n0@}, N_{p} = {@np@} \)</p>
+<p> \(\displaystyle f(z) = {@f_z@} \) and  \(C\) is taken to be the circle \( |z| = {@r@} \),</p>
+<p>\(  \oint_C  \frac{f'(z)}{f(z)} dz = 2 \pi i (N_{0} - N_{p})  = {@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>n0</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>np</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>n0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>np</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

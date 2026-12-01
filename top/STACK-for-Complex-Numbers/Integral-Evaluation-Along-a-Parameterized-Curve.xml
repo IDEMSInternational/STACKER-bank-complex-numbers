@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Integral Evaluation Along a Parameterized Curve</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Evaluate the integral \(\displaystyle \int_{C}({@f(z)@})\;dz\) where \(C\) is the curve given by \(\displaystyle x(t)={@xt@}\) and \(\displaystyle y(t)={@yt@}\) with \(\displaystyle {@ll@}\leq t\leq{@ul@}\).</p>
+<p>First you want to express your integral in the form \[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt\] using the parameterization of the curve. Here</p>
+<p>\(\displaystyle f(z(t)) =\) [[input:ans1]][[validation:ans1]][[feedback:prt1]]</p>
+<p>\(\displaystyle z'(t) =\) [[input:ans2]] [[validation:ans2]][[feedback:prt2]].</p>
+<p>Now,</p>
+<p>\(\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt =\) [[input:ans3]] [[validation:ans3]][[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution.</h3>
+<p>To evaluate the integral \[\displaystyle \int_{C}({@f(z)@})\;dz\] where \(C\) is the curve given by \(\displaystyle x(t)={@xt@}\) and \(\displaystyle y(t)={@yt@}\) with \(\displaystyle {@ll@}\leq t\leq{@ul@}\), we first express the integral in the form</p>
+<p>\[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt\] using the parameterization of the curve. Here </p>
+<p>\(\displaystyle f(z(t)) = {@f_zt@}\) and \(\displaystyle z(t)={@zt@}\) from which \(\displaystyle z'(t) = {@dzt@}\). Substituting into our integral, we obtain </p><p>\[\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt =\int_{{@ll@}}^{{@ul@}}({@integrant@})\;dt&nbsp; = {@ta3@} \]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* construction of a random quadratic polynomial*/
+i: %i;
+aa: rand_with_step(-1,1,1)
+ab: rand_with_prohib(-5,5,[0]);
+ac: rand_with_prohib(-3,3,[0]);
+ad: 1+rand(5);
+f(z):=ab*z+ac;
+
+/* parametric construction of the curve of integration x(t) and y(t)*/
+xt: aa*t^2+ac*t;
+yt: ab* t+ad;
+zt: xt+i*yt;
+dzt: diff(zt,t);
+
+f_zt: simplify(expand(f(zt)));
+integrant: simplify(expand(f_zt*dzt));
+
+/*limits of integration*/
+ll: rand_with_step(-2,2,1);/*lower limit*/
+ul: ll+1+rand(3);/*upper limit*/
+
+ta1: f_zt;
+ta2: dzt;
+ta3: simplify(integrate(integrant, t, ll, ul));</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\displaystyle f(z(t))={@ta1@}\) </p><p>\(\displaystyle z'(t)={@ta2@}\) </p><p>\(\displaystyle \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt={@ta3@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer"></p>
+<p id="description">This question involves evaluating an integral along a given curve parameterized by \(x(t)\) and \(y(t)\). The task is to express the integral in a specific form using the parameterization of the curve, and then calculate the integral using the provided expressions for \(f(z(t))\) and \(z'(t)\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>13</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>13</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for f(z(t))</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check that you have made the correct substitutions within \(f(z)={@f(z)@}\). Recall that \(z=x+i y\) and \(x={@xt@}\) and \(y={@yt@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for z'(t)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Recall that \(z=x+i y\) so that \(z(t) =&nbsp; {@xt@}+i {@yt@}\). Now taking the derivative with respect to \(t\) we obtain \(z'(t)={@dzt@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*evaluating student integral using student answer*/
+s_integrant: ans1*ans2;
+s_integral: simplify(integrate(s_integrant, t, ll, ul));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for \int_{{@ll@}}^{{@ul@}}f(z(t))z'(t)dt</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for ans1*ans2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>s_integral</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your integrand is incorrect, but you evaluated the integral correctly. So you get some points!<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You incorrectly evaluated your integral. Check your steps again!<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for s_integral</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>s_integral</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p><p>The value of your integral matches&nbsp;\[\int_{C}({@f(x,y)@})\;dz = {@ta3@}\], but does not match&nbsp;</p><p>\[\int_{{@ll@}}^{{@ul@}}({@s_integrant@})\;dt = {@s_integral@} .\]</p><br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1490642159</deployedseed>
+    <deployedseed>846331125</deployedseed>
+    <deployedseed>1319757980</deployedseed>
+    <deployedseed>2041010136</deployedseed>
+    <deployedseed>2133386935</deployedseed>
+    <deployedseed>2089091763</deployedseed>
+    <deployedseed>1284808580</deployedseed>
+    <deployedseed>1252621088</deployedseed>
+    <deployedseed>921662089</deployedseed>
+    <deployedseed>1374268938</deployedseed>
+    <deployedseed>1366316767</deployedseed>
+    <deployedseed>1979678610</deployedseed>
+    <deployedseed>1167207028</deployedseed>
+    <deployedseed>447411179</deployedseed>
+    <deployedseed>1993192690</deployedseed>
+    <deployedseed>1014149945</deployedseed>
+    <deployedseed>1540349957</deployedseed>
+    <deployedseed>695524851</deployedseed>
+    <deployedseed>475469446</deployedseed>
+    <deployedseed>580702135</deployedseed>
+    <deployedseed>355518967</deployedseed>
+    <deployedseed>207112529</deployedseed>
+    <deployedseed>2098235744</deployedseed>
+    <deployedseed>538805756</deployedseed>
+    <deployedseed>1569912897</deployedseed>
+    <deployedseed>22239860</deployedseed>
+    <deployedseed>970309131</deployedseed>
+    <deployedseed>688459217</deployedseed>
+    <deployedseed>893375636</deployedseed>
+    <deployedseed>1399238944</deployedseed>
+    <deployedseed>1101865963</deployedseed>
+    <deployedseed>1814671694</deployedseed>
+    <deployedseed>672279873</deployedseed>
+    <deployedseed>1237460931</deployedseed>
+    <deployedseed>1849937858</deployedseed>
+    <deployedseed>788159243</deployedseed>
+    <deployedseed>1775919642</deployedseed>
+    <deployedseed>144400770</deployedseed>
+    <deployedseed>1704669203</deployedseed>
+    <deployedseed>1547616527</deployedseed>
+    <deployedseed>281743994</deployedseed>
+    <deployedseed>1136538215</deployedseed>
+    <deployedseed>1264142642</deployedseed>
+    <deployedseed>410022221</deployedseed>
+    <deployedseed>690736059</deployedseed>
+    <deployedseed>1176432789</deployedseed>
+    <deployedseed>1263718568</deployedseed>
+    <deployedseed>1673120684</deployedseed>
+    <deployedseed>297271080</deployedseed>
+    <deployedseed>1298041234</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

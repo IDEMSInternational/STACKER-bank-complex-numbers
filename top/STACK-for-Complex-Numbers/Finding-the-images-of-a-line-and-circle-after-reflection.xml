@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the images of a line and circle after reflection</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>a. Find image of  the line \({@line1@}\) after reflection in the line \({@axis_refl@}\)</p>
+<p> \( l^{\prime}: \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>b. Find image of  the circle \({@equa_cercl@}\) after reflection in the line \({@axis_refl@}\).</p>
+<p> \( C^{\prime} : \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+<p>a. Find image of  the line \( {@line1@}\) after reflection in the line \({@axis_refl@}\).</p>
+<p>We observe that \(l: {@line1@} \) is parallel to the reflection axis.</p>
+<p>Hence \( l': y={@a*x@}+b\). We need to determine \(b\).</p>
+<p>Let \((c, d)\) be any point on \(l\), say \((0, {@b@})\), so that its image lies on \(l^{\prime}\), that is \(M(0, {@b@})=(c, d)\)</p>
+<p>\(M(0, {@b@})=(c, d) \implies  \displaystyle \frac{@d-b@}{c-0}= {@-1/a@} \implies c = {@expand(-a*(d-b))@} \)</p>
+Also, the midpoint of \((0,{@b@})\) and \((c, d)\) which is \( \left(   \displaystyle \frac{c}{2}, \frac{@d+b@}{2} \right) \) lies on the reflecting axis. Then,</p>
+ <p>\( \displaystyle  \frac{@d+b@}{2} = {@a/2@} \cdot c {@if c<0 then "-" else "+"@}{@abs(c)@} \implies  \displaystyle c={@(d+b-2*c)/a@}\) </p>
+<p>But \(  c = {@expand(-a*(d-b))@} \implies d = {@b_prim@} \)</p>
+<p>\(c=  \displaystyle {@a_prim@}\), then \( \left(  \displaystyle {@a_prim@}, {@b_prim@} \right)\) lies on \( l'\)</p>
+<p>Then \(l^{\prime}:  \displaystyle {@b_prim=a@}  \left( \displaystyle {@a_prim@} \right) +b \implies b= \displaystyle {@b_prim-a*a_prim@}\)</p>
+<p>Therefore, \( l^{\prime}:  \displaystyle {@ta1@} \)</p>
+<br>
+<p>b. Find image of  the circle \(  \displaystyle {@equa_cercl@} \) after reflection in the line \(  \displaystyle {@axis_refl@} \).</p>
+<p>\( \displaystyle {@equa_cercl@} \implies  \displaystyle {@equa_cercl_red@}\)</p>
+<p>The centre of the circle is \( ({@x0@},{@y0@})\).</p>
+<p>Let \((e, f)\) be the image of the center \( ({@x0@},{@y0@})\) after the reflexion of in the line {@axis_refl@}, that is , \( M({@x0@},{@y0@})=(e, f)\) </p>
+<p>\( M({@x0@},{@y0@})=(e, f) \implies  \displaystyle  \frac{@f-y0@}{@e-x0@}=  \displaystyle {@-1/a@} \implies f=  \displaystyle  {@(-1/a)*(e-x0)+y0@} \qquad \qquad \qquad (1)\)</p>
+<p>The midpoint of \( ({@x0@},{@y0@})\) and \((e, f)\) is \( \left(  \displaystyle \frac{@e+x0@}{2}, \frac{@f+y0@}{2} \right) \) lies on the reflecting axis. Then,</p>
+ <p>\(   \displaystyle \frac{@f+y0@}{2} = {@(a*(e+x0))/2@}{@if c<0 then "-" else "+"@}{@abs(c)@} \implies f={@expand((a*(e+x0))+2*c-y0)@} \qquad \qquad \qquad (2) \)  </p>
+<p>From (1) and (2), we have \( \displaystyle  {@(-1/a)*(e-x0)+y0@} = {@expand((a*(e+x0))+2*c-y0)@} \)</p>
+<p>\( e= \displaystyle {@val_e@} \). Using the relation (2), \(f =  \displaystyle {@val_f@} \)</p>
+<p>The centre \( \left( {@x0@},{@y0@} \right)\) has image \( \left(  \displaystyle {@val_e@}, {@val_f@} \right)\) </p>
+<p>Therefore, the image circle is \( \left(  \displaystyle {@x-val_e@}\right)^{2}+  \displaystyle \left( {@y-val_f@}\right)^{2} = {@r^2@}\), which could be written as \({@alt_ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining randomisation lines*/
+a: rand_with_prohib(-3,3,[0]);
+b: rand_with_prohib(-3,3,[0]);
+c: rand_with_prohib(-5,5,[0,b]);
+line1: y=a*x+b;
+b_prim: (a*b+c-(b/2))/(a+(1/2));
+a_prim: -a*b_prim+a*b;
+bb: b_prim-a*a_prim; /*value of b to get the image of line*/
+
+/*axis of reflection*/
+axis_refl: y=a*x+c;
+
+
+/*Image of cercle*/
+x0: rand(5);
+y0: rand([3/2,-3/2, 3, 2,1/4]);
+rr: rand_with_step(30,45,5);
+r: rand([sqrt(45)/2,3,2,5]);
+equa_cercl: x^2+y^2-2*x0*x-2*y0*y=r^2-x0^2-y0^2;
+equa_cercl_red: (x-x0)^2+(y-y0)^2=r^2; 
+val_e: (x0/a+y0-a*x0-2*c+y0)/(a+1/a);
+val_f:  ev((-1/a)*(e-x0)+y0,e=val_e); 
+/*Worked solution*/
+ta1: y=a*x+bb;
+ta2: (x-val_e)^2+(y-val_f)^2=r^2;
+alt_ta2: x^2+y^2-2*val_e*x-2*val_f*y=r^2-val_e^2-val_f^2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \( l^{\prime}: {@ta1@} \)</p>
+
+<p> \( C^{\prime}: {@ta2@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">Given the equation of a line and a circle, need to find their images after reflection.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>688778370</deployedseed>
+    <deployedseed>1685984084</deployedseed>
+    <deployedseed>517254609</deployedseed>
+    <deployedseed>1862020285</deployedseed>
+    <deployedseed>1629262172</deployedseed>
+    <deployedseed>730433679</deployedseed>
+    <deployedseed>297178360</deployedseed>
+    <deployedseed>1117023083</deployedseed>
+    <deployedseed>816509338</deployedseed>
+    <deployedseed>1692456072</deployedseed>
+    <deployedseed>1448621128</deployedseed>
+    <deployedseed>117197741</deployedseed>
+    <deployedseed>1786252465</deployedseed>
+    <deployedseed>2118474559</deployedseed>
+    <deployedseed>134204666</deployedseed>
+    <deployedseed>1487793629</deployedseed>
+    <deployedseed>223981638</deployedseed>
+    <deployedseed>299161268</deployedseed>
+    <deployedseed>661747876</deployedseed>
+    <deployedseed>171564835</deployedseed>
+    <deployedseed>1713288827</deployedseed>
+    <deployedseed>339637952</deployedseed>
+    <deployedseed>1832614688</deployedseed>
+    <deployedseed>56078208</deployedseed>
+    <deployedseed>1168874215</deployedseed>
+    <deployedseed>426958141</deployedseed>
+    <deployedseed>2039431566</deployedseed>
+    <deployedseed>1176888345</deployedseed>
+    <deployedseed>1966527557</deployedseed>
+    <deployedseed>626368220</deployedseed>
+    <deployedseed>1042173396</deployedseed>
+    <deployedseed>1032686347</deployedseed>
+    <deployedseed>965135372</deployedseed>
+    <deployedseed>1998004344</deployedseed>
+    <deployedseed>1071316095</deployedseed>
+    <deployedseed>10047957</deployedseed>
+    <deployedseed>475897053</deployedseed>
+    <deployedseed>86050910</deployedseed>
+    <deployedseed>786418266</deployedseed>
+    <deployedseed>1878502085</deployedseed>
+    <deployedseed>1979457703</deployedseed>
+    <deployedseed>1940111381</deployedseed>
+    <deployedseed>45423891</deployedseed>
+    <deployedseed>4426155</deployedseed>
+    <deployedseed>865315171</deployedseed>
+    <deployedseed>450037259</deployedseed>
+    <deployedseed>50864409</deployedseed>
+    <deployedseed>885931920</deployedseed>
+    <deployedseed>184722537</deployedseed>
+    <deployedseed>27873938</deployedseed>
+    <deployedseed>1295814451</deployedseed>
+    <deployedseed>596548028</deployedseed>
+    <deployedseed>767374282</deployedseed>
+    <deployedseed>1659419604</deployedseed>
+    <deployedseed>276534685</deployedseed>
+    <deployedseed>710528156</deployedseed>
+    <deployedseed>424680524</deployedseed>
+    <deployedseed>1449275880</deployedseed>
+    <deployedseed>1221063946</deployedseed>
+    <deployedseed>1049751119</deployedseed>
+    <deployedseed>1878416524</deployedseed>
+    <deployedseed>1734447637</deployedseed>
+    <deployedseed>772610514</deployedseed>
+    <deployedseed>1405612893</deployedseed>
+    <deployedseed>157884239</deployedseed>
+    <deployedseed>1274519629</deployedseed>
+    <deployedseed>688124858</deployedseed>
+    <deployedseed>953231323</deployedseed>
+    <deployedseed>1199369393</deployedseed>
+    <deployedseed>393585815</deployedseed>
+    <deployedseed>1064772997</deployedseed>
+    <deployedseed>2008657397</deployedseed>
+    <deployedseed>676550495</deployedseed>
+    <deployedseed>1887050211</deployedseed>
+    <deployedseed>1333294530</deployedseed>
+    <deployedseed>1226020911</deployedseed>
+    <deployedseed>1266440017</deployedseed>
+    <deployedseed>717787520</deployedseed>
+    <deployedseed>1430172407</deployedseed>
+    <deployedseed>1788497305</deployedseed>
+    <deployedseed>850570963</deployedseed>
+    <deployedseed>538702697</deployedseed>
+    <deployedseed>1832135339</deployedseed>
+    <deployedseed>1023662389</deployedseed>
+    <deployedseed>569199057</deployedseed>
+    <deployedseed>1751546964</deployedseed>
+    <deployedseed>738422950</deployedseed>
+    <deployedseed>897924580</deployedseed>
+    <deployedseed>83360327</deployedseed>
+    <deployedseed>161466045</deployedseed>
+    <deployedseed>1153406772</deployedseed>
+    <deployedseed>27201966</deployedseed>
+    <deployedseed>149400994</deployedseed>
+    <deployedseed>636324633</deployedseed>
+    <deployedseed>847459024</deployedseed>
+    <deployedseed>1388630447</deployedseed>
+    <deployedseed>782711944</deployedseed>
+    <deployedseed>1598653446</deployedseed>
+    <deployedseed>456289169</deployedseed>
+    <deployedseed>2028459472</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

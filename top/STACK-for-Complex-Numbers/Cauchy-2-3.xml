@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Cauchy [2, 3] []</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the following statement and its proof.</p>
+<p>Let \(f\) be analytic in a simply connected domain \(D\), and let \(C\) be a simple closed contour contained in \(D\). Then for any point \(z_0\) enclosed within \(C\), we have
+\[
+f(z_0) = \frac{1}{2\pi i} \oint_{C} \frac{f(z)}{z-z_0}dz
+\]</p>
+<p>Proof:</p>
+<ol>
+<li>Let \(C_0\) be a circle centered at \(z_0\) with sufficiently small radius such that \(C_0\) is entirely contained within \(C\)</li>
+<li>Then, \(C\) can be continuously deformed into \(C_0\).</li>
+<li>Thus by the principle of deformation of contours, the contour integrals for \(C\) and \(C_0\) are the same:
+  \[
+    \oint_{C} \frac{f(z)}{z-z_0}dz = \oint_{C_0} \frac{f(z)}{z-z_0}dz
+  \]</li>
+<li>We compute 
+
+\begin{eqnarray}
+    \oint_{C_0} \frac{f(z)}{z-z_0}dz &=& \oint_{C_0} \frac{f(z_0) - f(z_0) + f(z)}{z-z_0}dz \\
+    &=& f(z_0) \oint_{C_0} \frac{1}{z-z_0}dz + \oint_{C_0} \frac{f(z) – f(z_0)}{z-z_0}dz \,\,\text{(Formula 1)}
+ \end{eqnarray}</li>
+<li>Let's compute the first integral on the RHS of (Formula 1). Let \(r\) be the radius of \(C_0\). Then we can parametrize \(C_0\) via \(z = z_0 + re^{2it}\) for \(t \in [0, \pi]\).</li>
+<li>Then \(dz = 2rie^{2it}dt\) and we compute 
+\[
+  \oint_{C_0} \frac{1}{z-z_0}dz =   \int_{0}^{\pi} \frac{2rie^{2it}}{re^{2it}}dt = 2\pi i
+\]</li>
+<li>Let's compute the second integral on the RHS of (Formula 1). \(f\) is analytic on \(D\) and so in particular continuous at \(z_0\).</li>
+<li>Then for any \(\varepsilon > 0\) there exists a \(\delta\) such that if \(|z-z_0| \leq \delta\), then \(|f(z)-f(z_0)| \leq \varepsilon\).</li>
+<li>For a given \(\varepsilon\), choose \(C_0\) to be the circle of radius \(\delta\) around \(z_0\), i.e.\ \(|z-z_0| = \delta\)</li>
+<li>Then the length of \(C_0\) is \(2 \pi \delta\) and \(|f(z)-f(z_0)| < \varepsilon\).</li>
+<li>We apply the ML-Theorem which bounds the contour integral by the product of the length of the contour and the constant bound on the function that is integrated:
+  \[
+    \left| \oint_{C_0} \frac{f(z) - f(z_0)}{z-z_0}dz \right| \leq \frac{\varepsilon}{\delta} \cdot 2 \pi \delta = 2 \pi \varepsilon
+  \] </li>
+<li>By choosing \(C_0\) appropriately, \(\varepsilon\) can become arbitrarily small, and thus this bound implies that the integral must be 0.</li>
+<li>Putting everything together, we get
+  \[
+    \oint_{C} \frac{f(z)}{z-z_0}dz = f(z_0) \oint_{C_0} \frac{1}{z-z_0}dz + \oint_{C_0} \frac{f(z) - f(z_0)}{z-z_0}dz = 2\pi i f(z_0)
+  \]</li>
+<li>Dividing both sides by \(2\pi i\) gives the desired result.</li>
+</ol>
+<p>Is this proof correct? If yes, enter 0 below. If not, enter the number of the first step containing a flawed argument.</p>
+
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Please add a short note explaining your answer:</p>
+<p>[[input:ans2]] [[validation:ans2]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2018080600</text>
+    </stackversion>
+    <questionvariables>
+      <text></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Substitutions: [2, 3], Mistakes: []</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>string</type>
+      <tans><![CDATA["0"]]></tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>notes</type>
+      <tans>asdasdasds</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans><![CDATA["0"]]></tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Yes, this proof is correct.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT1_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT1</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT2_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT2</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>No, this proof in fact is correct.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

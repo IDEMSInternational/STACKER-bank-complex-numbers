@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Complex Analysis Evaluation and Contour Integration</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p></p><p>a) Evaluate the residues of&nbsp; \[\displaystyle f(z)={@g(z)@}\] at its poles.</p><p></p><ol><li>&nbsp;Res\((f(z),\;{@zo@})\) = [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</li>
+<br>
+<li>Res\((f(z),\;{@zp@})\) = [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</li></ol><p></p><p>b) Evaluate the contour integral&nbsp;\[\displaystyle \oint_{C}{@g(z)@}dz\] where \(C\) is the circle</p><p></p><ol><li>&nbsp;\(|z|= {@rd1@}\),&nbsp; &nbsp; &nbsp; &nbsp; \(\displaystyle \oint_{C}{@g(z)@}dz\)&nbsp; = [[input:ans3]][[validation:ans3]][[feedback:prt3]]</li><br><li>&nbsp;\(|{@z-zo@}|= {@rd2@}\),&nbsp; &nbsp; &nbsp;\(\displaystyle \oint_{C}{@g(z)@}dz\) =&nbsp;[[input:ans4]] [[validation:ans4]][[feedback:prt4]]</li></ol><br><p></p><p></p><br><p></p><br><p></p><p><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3></p><p>a) Let a complex function be given by \[ \displaystyle f(z) = \frac{g(z)}{z-z_{0}},\] where \(g(z_{0})\neq0\). The function has a simple pole at \(z=z_{0}\). The residue at this pole is given by</p><p>\[\displaystyle Res(f(z),\;z_{0})\;=\; \lim_{z\to z_{0}}(z-z_{0})f(z)\;=\;\lim_{z\to z_{0}}g(z).\]&nbsp;</p><p>i) Comparing with our function \(f(z)={@g(z)@}\), the pole at \(z={@zo@}\) is a simple pole so the residue at \(z={@zo@}\) is given by&nbsp;</p><p>\[\displaystyle Res(f(z),\;{@zo@}))\;=\; \lim_{z\to {@zo@}}(z-{@zo@}) \left( {@g(z)@} \right) = {@res_g_zo@}.\]&nbsp;</p><p>ii)&nbsp; Similarly for the second case, \(\displaystyle f(z)={@g(z)@}\) has a simple pole at \(z={@zp@}\) and its residue at this pole is given by&nbsp;<br></p><p></p>\[\displaystyle Res(f(z),\;{@zp@}))\;=\; \lim_{z\to {@zp@}}(z-{@zp@}) \left( {@g(z)@}\right) = {@res_g_zp@}.\] <p><br>
+
+<p></p><p>b) 1. Note that all the poles ( pole at \(z={@zo@}\) and at \(z={@zp@}\)) lie in the contour&nbsp;&nbsp;\(|z|= {@rd1@}\). Applying the Cauchy Residue theorem we get&nbsp;</p><p>&nbsp;&nbsp;\[\displaystyle \oint_{C}{@g(z)@}dz\;=\;2 \pi i (Res(f(z), {@zo@})+Res(f(z), {@zp@}))\:=\:2 \pi i ({@ta1@}+{@ta2@})={@ta3@}\]&nbsp;</p><br><p></p>
+<p></p><p>2. Note that the pole at \(z={@zo@}\)lies inside the contour \(|{@z-zo@}|= {@rd2@}\) but \(z={@zp@}\) does not. Applying the Cauchy Residue theorem we get&nbsp;</p><p>&nbsp;&nbsp;\[\displaystyle \oint_{C}{@g(z)@}dz\;=\;2 \pi i Res(f(z), {@zo@})\:=\:2 \pi i \left( {@ta1@} \right)={@ta4@}\]&nbsp;</p><br><br><p></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* construction of a random quadratic polynomial*/
+i: %i;
+aa: rand_with_step(-1,1,1)
+ab: rand_with_prohib(-5,5,[0]);
+ac: rand_with_prohib(-3,3,[0]);
+ad: rand([ 1/2,1/3,1/4,1/5,2/3,3/4,2/5,3/5,4/5,5/6,1/6]);
+
+/* Numerator of the integrand. */
+num: rand([aa*z^2+ab*z+ac, +ab*z^2+ab*i, ac*z+ab, %e^(ab*z+ac), %e^z, z*%e^z, z*%e^(z^2)]);
+
+/*Denominators of the integrand function. */
+zo: i*rand_with_step(-6,6,1);
+d1_z: (z-zo); /*first pole (simple pole)*/
+zp: -zo;   /*second pole (simple pole).*/
+d2_z: z-zp;
+denz: simplify(d2_z*d1_z);
+
+/*The complex function.*/
+g(z):= num/denz;
+
+/*Residues of g(z) at its poles.*/
+res_g_zo: residue(g(z), z, zo);  /*Residue of g(z) at zo.*/
+res_g_zp: residue(g(z), z, zp);  /*Residue of g(z) at zp.*/
+
+ta1: simplify(res_g_zo);
+ta2: simplify(res_g_zp);
+
+/*Contour 1 is a circle centered at the origin and of radius*/
+rd1: abs(zp)+2;
+ta3: simplify(2*%pi*%i*(res_g_zo+res_g_zp));
+
+/*Contour 2 is a circle centered at zo and of radius*/
+rd2: ad;
+ta4: simplify(2*%pi*%i*(res_g_zo));</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(f(z)={@g(z)@}\) </p>
+<p>Res\((f(z),\;{@zo@})={@ta1@}\) </p>
+<p>Res\((f(z),\;{@zp@})={@ta2@}\) </p>
+<p>\(\oint_{C}{@g(z)@}dz\) where \(C\) is the circle</p>
+<p>\(|z|= {@rd1@}\),&nbsp; &nbsp; &nbsp; &nbsp; \(\oint_{C}{@g(z)@}dz={@ta3@}\) </p>
+<p>\(|{@z-zo@}|= {@rd2@}\),&nbsp; &nbsp; &nbsp;\(\oint_{C}{@g(z)@}dz ={@ta4@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to calculate the residues of a function \(f(z)\) at its poles, as well as evaluate contour integrals for \(g(z)\) over two different circular paths.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct identification of the order of the pole and calculate the residue correctly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check that you have clearly identified the order of the pole, and calculated the residue correctly.<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct identification of the order of the pole and calculate the residue correctly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check that you have clearly identified the order of the pole, and calculated the residue correctly.<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans3: simplify(2*%pi*%i*(ans1+ans2));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct identification of the order of the pole and calculate the residue incorrectly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>sans3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.8</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You correctly applied the residue theorem but your calculations for the residues were incorrect!<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans4: simplify(2*%pi*%i*ans1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>sans4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.8</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have correctly applied the residue theorem, but the calculations for the residue were incorrect<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2143051550</deployedseed>
+    <deployedseed>591409014</deployedseed>
+    <deployedseed>1679089052</deployedseed>
+    <deployedseed>1399210780</deployedseed>
+    <deployedseed>392455222</deployedseed>
+    <deployedseed>93136485</deployedseed>
+    <deployedseed>748965265</deployedseed>
+    <deployedseed>719443812</deployedseed>
+    <deployedseed>1352099514</deployedseed>
+    <deployedseed>683188744</deployedseed>
+    <deployedseed>129331326</deployedseed>
+    <deployedseed>657347958</deployedseed>
+    <deployedseed>2086462780</deployedseed>
+    <deployedseed>874638430</deployedseed>
+    <deployedseed>1875723950</deployedseed>
+    <deployedseed>669542840</deployedseed>
+    <deployedseed>2133516318</deployedseed>
+    <deployedseed>1255144455</deployedseed>
+    <deployedseed>72218434</deployedseed>
+    <deployedseed>1574138596</deployedseed>
+    <deployedseed>1406959694</deployedseed>
+    <deployedseed>1062866085</deployedseed>
+    <deployedseed>484539954</deployedseed>
+    <deployedseed>168588692</deployedseed>
+    <deployedseed>997100096</deployedseed>
+    <deployedseed>2092662462</deployedseed>
+    <deployedseed>973625885</deployedseed>
+    <deployedseed>1912670425</deployedseed>
+    <deployedseed>1181474426</deployedseed>
+    <deployedseed>1788070139</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

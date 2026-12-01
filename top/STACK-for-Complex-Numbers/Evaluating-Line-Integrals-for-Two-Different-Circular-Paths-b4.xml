@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Evaluating Line Integrals for Two Different Circular Paths (b4)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Evaluate the integral \[\oint_{C}{@g(z)@}\;dz\] where \(C\) is the circle</p><p>i) \(|{@z-zo@}|={@rd@}\). (a circle of radius \({@rd@}\) centered at \(z_{0}={@zo@}\) ).</p><p>&nbsp;\(\oint_{C}{@g(z)@}\;dz\) = [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p><p><br></p><p></p><p>ii) \(|{@z-(zo+db)@}|={@rd@}\). (a circle of radius \({@rd@}\) centered at \(z_{0}={@zo+db@}\) ).</p><p>&nbsp;\(\oint_{C}{@g(z)@}\;dz\) = [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p><br><p></p><p><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p><b>Using the Cauchy Integral formula for derivatives</b><br></p>
+<p>The Cauchy Integral Formula for derivatives is given by</p>
+
+<p>\[\displaystyle \oint_{C}\frac{f(z)}{(z-z_{0})^{n+1}}\;dz\; = \frac{2\pi i}{n!} f^{(n)}(z_{0}) ,\]</p>
+<p>where \(z_{0}\) is inside the contour.  </p>
+<p>i) Comparing with our function \(\displaystyle {@g(z)@}\), \(\displaystyle n={@nn@}\) and \(\displaystyle f(z)={@f(z)@}\) from which \[\displaystyle f^{({@nn@})}(z)={@df(z)@}.\]</p>
+
+<p>Now applying the formula we obtain</p>
+<p></p>
+<p> \[\displaystyle \oint_{C}{@g(z)@}\;dz\;=\frac{ 2\pi i}{{@nn@}!} f^{({@nn@})}({@z0@}) = {@ta1@}.\]<br></p>
+<p>ii)  For the second case, let \(\displaystyle f(z)={@f2(z)@}\) and apply the Cauchy Integral formula to get</p><p>\[\displaystyle \oint_{C}{@g(z)@}\;dz\;= \;\oint_{C}\frac{f(z)}{{@d2_z@}}\;dz\;=\;2\pi i f({@z0+db@}) = {@ta2@}.\]<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* construction of a random quadratic polynomial*/
+i: %i;
+aa: rand_with_step(-1,1,1)
+ab: rand_with_prohib(-5,5,[0]);
+ac: rand_with_prohib(-3,3,[0]);
+ad: rand([1, 1/2,1/3,1/4,1/5,3/2,3/4,4/3,5/3,4/3,6/5,2]);
+
+/* Numerator of the integrand. */
+num: rand([aa*z^2+ab*z+ac, +ab*z^2+ab*i, ac*z+ab, %e^(ab*z+ac), cos(%pi*z/2), sin(%pi*z/2), cos(%pi*z/4), sin(%pi*z/4), %e^z, sin(%pi/4*z), cos(%pi/4*z)]);
+
+/*Denominators of the integrand function. */
+nn: 1+rand(2);
+np: nn+1
+zo: rand_with_step(-6,6,1);
+db: 3+rand(5);
+d1_z: (z-zo)^np;
+d2_z: z-(zo+db);
+denz: d1_z*d2_z;
+
+/* The integrand function. */
+g(z):= num/denz;
+
+f1(z):=simplify(num/d2_z);
+f2(z):=simplify(num/d1_z);
+
+
+/* Contour is a circle centered at zo and of radius rd. */
+rd:  ad;
+
+df(z):= subst([z0=z], diff(f1(z0), z0, nn));
+ta1: simplify((2*%pi*%i/nn!)*df(zo));
+ta2: simplify(2*%pi*%i*f2(zo+db));
+
+/* The function df(z)  does not evaluate at zo. */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Integral of \({@g(z)@}\) with respect to \(z\).
+<p>\({@g(z)@}\) at \(|{@z-zo@}|={@rd@}={@ta1@}\)</p>
+<p>\({@g(z)@}\) at \(|{@z-(zo+db)@}|={@rd@}={@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Juma Zevick </p>
+<p id="description">This question requires the student to compute line integrals of the function \(\oint_{C}{@g(z)@}\;dz\) for two distinct circular paths. In part (i), they are asked to evaluate the integral for a circle with radius \({@rd@}\) centered at \(z_0={@zo@}\), while in part (ii), they need to calculate it for a circle with the same radius but centered at \(z_0={@zo+db@}\). </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1097231666</deployedseed>
+    <deployedseed>1020282920</deployedseed>
+    <deployedseed>852440703</deployedseed>
+    <deployedseed>7081416</deployedseed>
+    <deployedseed>1543061863</deployedseed>
+    <deployedseed>739985138</deployedseed>
+    <deployedseed>1093635929</deployedseed>
+    <deployedseed>687230895</deployedseed>
+    <deployedseed>182985936</deployedseed>
+    <deployedseed>853993087</deployedseed>
+    <deployedseed>1779890650</deployedseed>
+    <deployedseed>1537888982</deployedseed>
+    <deployedseed>814628264</deployedseed>
+    <deployedseed>935103790</deployedseed>
+    <deployedseed>1988418554</deployedseed>
+    <deployedseed>1219466546</deployedseed>
+    <deployedseed>1074917103</deployedseed>
+    <deployedseed>842626673</deployedseed>
+    <deployedseed>2086738059</deployedseed>
+    <deployedseed>1273507157</deployedseed>
+    <deployedseed>1632149557</deployedseed>
+    <deployedseed>529156444</deployedseed>
+    <deployedseed>250281295</deployedseed>
+    <deployedseed>2110781629</deployedseed>
+    <deployedseed>1923828693</deployedseed>
+    <deployedseed>156468849</deployedseed>
+    <deployedseed>1593992299</deployedseed>
+    <deployedseed>1451540908</deployedseed>
+    <deployedseed>1812943380</deployedseed>
+    <deployedseed>423439009</deployedseed>
+    <deployedseed>377057693</deployedseed>
+    <deployedseed>1928594451</deployedseed>
+    <deployedseed>687100948</deployedseed>
+    <deployedseed>706182377</deployedseed>
+    <deployedseed>690455076</deployedseed>
+    <deployedseed>2132392418</deployedseed>
+    <deployedseed>1181323025</deployedseed>
+    <deployedseed>827619381</deployedseed>
+    <deployedseed>2046806668</deployedseed>
+    <deployedseed>76301261</deployedseed>
+    <deployedseed>1509886829</deployedseed>
+    <deployedseed>1562374234</deployedseed>
+    <deployedseed>2012332024</deployedseed>
+    <deployedseed>910006772</deployedseed>
+    <deployedseed>1758150588</deployedseed>
+    <deployedseed>1817902188</deployedseed>
+    <deployedseed>401842550</deployedseed>
+    <deployedseed>1272043846</deployedseed>
+    <deployedseed>2024885047</deployedseed>
+    <deployedseed>237036906</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

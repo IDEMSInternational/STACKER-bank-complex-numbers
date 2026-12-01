@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Recognizing Derivative Relationship in Integration by Argument Principle</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Use the <a href="https://en.wikipedia.org/wiki/Argument_principle">argument principle</a> to evaluate \(\displaystyle \oint_{C} {@fz@} dz\),  where \(C\) is the circle \(|z|={@pole_z@}\). </p> 
+<p>\(\displaystyle \oint_{C} {@fz@} dz=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>We want to evaluate \(\displaystyle \oint_{C} {@fz@} dz\) using the argument principle along the curve \(|z|={@pole_z@} \).</p>
+<p>First we observe that, \(\displaystyle \oint_{C} {@fz@} dz = \frac{1}{2} \displaystyle \oint_{C} \frac{(z^2+{@aa@})'}{z^2+{@aa@}} dz \)</p>
+<p>The argument principle states that  \(\displaystyle  \oint_C \frac{f'(z)}{f(z)} dz = 2 \pi i (N_{0} - N_{p}) \)</p>
+<br>Where  \(N_{0}\) is the number of zeros of \(f \) inside \(C\) and \(N_{p}\) is the number of poles of \(f\) inside \(C\).</p>
+<p>In this case, we have \(\displaystyle f(z)= {@z^2+aa@}\), thus</p>
+<p>, \(\begin{align} \displaystyle \oint_{C} {@fz@} dz & = \frac{1}{2} \displaystyle \oint_{C} \frac{(z^2+{@aa@})'}{z^2+{@aa@}} dz \\
+& = \frac{1}{2} \times 2 \pi {@%i@} (N_{0}- N_{p}) \\
+& = \pi {@%i@} (N_{0}- N_{p}) 
+\end{align}\)</p>
+<p> Firstly, we find the zeros of \(f\).</p>
+<p>\(z^2+{@aa@}=0\)</p>
+<p>\((z-{@sol1*%i@})(z+{@sol1*%i@})=0\)</p>
+<p>\(z=\pm {@sol1@} i\)</p>
+
+<p>Since  \(C\) is taken to be the circle \( |z| = {@pole_z@} \), we obtain;</p>
+<p> <li> \( z = {@sol1*%i@}\) (a simple zero) is {@int_not_z1@} of the circle.</li>
+<p> <li> \( z =  -{@sol1*%i@}\) (a simple zero) is {@int_not_z1@} of the circle.</li>
+<p>Therefore, the number \(N_{0}\) of poles inside \(C\) is taken to be \(N_{0} = {@count_z1@} + {@count_z1@} = {@n0@} \).</p>
+<p> Next, one can see clearly that \(f\) is a polynomial, then does not have a pole. So \(N_{p} = 0 \).</p>
+<p>Therefore, 
+<br> \(\begin{align}
+\displaystyle \oint_{C} {@fz@} dz & = \pi i (N_{0} - N_{p}) \\
+&  = \pi i ({@n0@} - {@np@})\\
+&  = {@ta@}
+\end{align}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*complex analysis*/
+aa:(rand_with_step(2,9,1))^2;
+sol1:sqrt(aa);
+pole_z:rand_with_prohib(2,7,[sol1]);
+fz:(z/(z^2+aa));
+/*solution variables*/
+
+/*Find if a complex number is inside or not a circle*/
+int_not_z1:  if sol1<pole_z then "inside" else "outside";
+
+count_z1:  if sol1<pole_z then 1 else 0;
+n0: count_z1+count_z1;
+np: 0;
+ta: (n0-np)*pi*%i;
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\displaystyle \oint_{C} {@fz@} dz={@ta@}\),  where \(C\) is the circle \(|z|={@pole_z@}\)<p> 
+<p></p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">N/A</p>
+<p id="reviewer"></p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to recognize that the numerator of the integral  is the derivative of the denominator while evaluating the integral using the argument principle</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks  for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>71032532</deployedseed>
+    <deployedseed>1514180309</deployedseed>
+    <deployedseed>1067403653</deployedseed>
+    <deployedseed>1758389131</deployedseed>
+    <deployedseed>2101062414</deployedseed>
+    <deployedseed>1994381156</deployedseed>
+    <deployedseed>1845133539</deployedseed>
+    <deployedseed>1782871917</deployedseed>
+    <deployedseed>313146775</deployedseed>
+    <deployedseed>1318317508</deployedseed>
+    <deployedseed>1626706448</deployedseed>
+    <deployedseed>299303231</deployedseed>
+    <deployedseed>2140499122</deployedseed>
+    <deployedseed>141199887</deployedseed>
+    <deployedseed>277053420</deployedseed>
+    <deployedseed>1901143480</deployedseed>
+    <deployedseed>625959998</deployedseed>
+    <deployedseed>1134060086</deployedseed>
+    <deployedseed>766745358</deployedseed>
+    <deployedseed>1255781918</deployedseed>
+    <deployedseed>572997217</deployedseed>
+    <deployedseed>1673724909</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

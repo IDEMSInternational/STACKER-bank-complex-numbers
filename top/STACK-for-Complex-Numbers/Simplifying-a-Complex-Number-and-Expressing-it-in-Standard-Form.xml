@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Simplifying a Complex Number and Expressing it in Standard Form</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> Simplify and write in the form \(a+bi\) the following complex number \[z={@a@}i^{@e@} + {@b@}i^{@f@} - {@c@}i^{@g@} + {@d@}i^{@h@}+{@cg@}\]</p>
+<p>Hint: <strong>Recall that \(i=\sqrt{-1}\) and to write \(i\) you type %i.</strong></p>
+<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3> Worked solution</h3> 
+
+<p>Simplify the powers of \(i\) using the hint \(i=\sqrt{-1}\) and then add real parts together and imaginary parts together.</p>
+<p>In this case we have,</p>
+<p>\(z={@a@}i^{@e@} + {@b@}i^{@f@} - {@c@}i^{@g@} + {@d@}i^{@h@}+{@cg@}\)</p>
+<p>\(\quad={@exp_1@}\)</p>
+<p>\(\quad={@ta@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a: 1-rand(18); b: rand(9); c: rand(6); d:  rand(14); e: 2+rand(3); f: rand(5); g: 2+rand(5); h: rand(3); 
+cg: c*g;
+expr: a*(%i)^e + b*(%i)^f - c*(%i)^g + d*(%i)^h+cg;
+ta: ratsimp(expr);
+
+
+
+simp:false;
+exp_1:subst(sqrt(-1),%i,expr);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@a@}i^{@e@} + {@b@}i^{@f@} - {@c@}i^{@g@} + {@d@}i^{@h@}+{@cg@} = {@ta@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept"></p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer"></p>
+<p id="description">This question involves simplifying a complex number and expressing it in the form \(a+bi\). You need to perform the calculations and combine the terms involving imaginary unit \(i\) to obtain the simplified form of the given complex number.
+</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p>Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p>Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your simplification!!</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1871165474</deployedseed>
+    <deployedseed>2002884379</deployedseed>
+    <deployedseed>1795913738</deployedseed>
+    <deployedseed>2023549109</deployedseed>
+    <deployedseed>1554863021</deployedseed>
+    <deployedseed>268510996</deployedseed>
+    <deployedseed>319979274</deployedseed>
+    <deployedseed>1041593756</deployedseed>
+    <deployedseed>509765827</deployedseed>
+    <deployedseed>269839780</deployedseed>
+    <deployedseed>17425509</deployedseed>
+    <deployedseed>123565248</deployedseed>
+    <deployedseed>2073537893</deployedseed>
+    <deployedseed>96626497</deployedseed>
+    <deployedseed>768458610</deployedseed>
+    <deployedseed>1415231916</deployedseed>
+    <deployedseed>22316149</deployedseed>
+    <deployedseed>829100861</deployedseed>
+    <deployedseed>946332415</deployedseed>
+    <deployedseed>1232180365</deployedseed>
+    <deployedseed>1706176082</deployedseed>
+    <deployedseed>1325727410</deployedseed>
+    <deployedseed>166799965</deployedseed>
+    <deployedseed>1898129464</deployedseed>
+    <deployedseed>1640073420</deployedseed>
+    <deployedseed>1137530463</deployedseed>
+    <deployedseed>624243291</deployedseed>
+    <deployedseed>1601388425</deployedseed>
+    <deployedseed>137602255</deployedseed>
+    <deployedseed>1174794789</deployedseed>
+    <deployedseed>1813960591</deployedseed>
+    <deployedseed>1435395595</deployedseed>
+    <deployedseed>524797487</deployedseed>
+    <deployedseed>103474385</deployedseed>
+    <deployedseed>818236318</deployedseed>
+    <deployedseed>377201829</deployedseed>
+    <deployedseed>558809314</deployedseed>
+    <deployedseed>175371803</deployedseed>
+    <deployedseed>114853518</deployedseed>
+    <deployedseed>553257768</deployedseed>
+    <deployedseed>1948835000</deployedseed>
+    <deployedseed>615754869</deployedseed>
+    <deployedseed>1824642451</deployedseed>
+    <deployedseed>1949845518</deployedseed>
+    <deployedseed>681803098</deployedseed>
+    <deployedseed>999975247</deployedseed>
+    <deployedseed>2017237614</deployedseed>
+    <deployedseed>530025366</deployedseed>
+    <deployedseed>136117772</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

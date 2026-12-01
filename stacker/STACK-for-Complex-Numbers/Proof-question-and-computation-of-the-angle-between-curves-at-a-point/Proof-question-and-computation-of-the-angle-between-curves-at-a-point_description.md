@@ -1,0 +1,12 @@
+GOAL: The student spots a planted error in an argument about why the difference of arguments fails when a tangent vector is zero, justifies the limit-of-arguments definition of the angle, and computes the angle between two curves at the origin.
+DESCRIPTION: The question has three parts.
+(a) A four-step argument about arg(z) at 0 is shown, sometimes with one word changed so that one step is false. The student enters 0 if the argument is correct, or else the number of the faulty step (algebraic). Then the student types the correct wording, or "the proof is correct" (string).
+(b) A sentence with a gap, "if z1'(t) = 0 then z1(t) is a ___" (string), followed by a dropdown about what happens to the limit.
+(c) The angle θ at z0 = 0 between z1(t) = a t + b i t^n and z2(t) = (p + q i) t^2 for -1 <= t <= 1 (algebraic), then a Yes/No radio, "does this match your intuition?".
+STRUCTURE: Five trees, all shown at once: the step number, the wording, part (b)'s pair (0.5 each), the angle, and the Yes/No.
+RANDOMIZATION: `count` (0 to 4) decides whether the argument is correct or which step carries the planted wrong word. a and b are nonzero integers from -5 to 5, and n is 2 to 5. z2 is one of five curves whose directions give π/4, π/3 or π/6. The dropdown and radio orders are shuffled.
+ANSWER TESTS: Step number: equal to `count`. Wording: a loose string match (StringSloppy) to "not defined", "does not represent", "undefined" or "the proof is correct"; for some steps "undefined" and "not defined" are meant to be accepted as synonyms. Part (b): "constant" (loose string match) and "the limit will exist and will be zero". Part (c): θ is the sum of the limiting arctan(Im/Re) of z1 (which is 0) and of z2, so π/4, π/3 or π/6, in any equivalent form; and "Yes".
+FEEDBACK: When the planted error is in steps 1 to 4, a wrong step number is told the right step and the right word. When the argument was correct, a wrong step number gets no message. The other boxes are only marked right or wrong, without messages. The worked solution gives the corrected argument and the part (b) justification. It then computes the two limiting arguments with arctan(Im/Re).
+KEYWORDS: argument of a complex number, tangent vectors of parametrised curves, limits, principal argument, arctangent, angle between curves, argument, zero tangent vector, parametrised curve, limit, flawed proof, principal argument
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

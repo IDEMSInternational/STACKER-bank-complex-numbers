@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Analyzing Liouville's Theorem and Function Properties</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>(Liouville's Theorem) Suppose \(f\) is an entire function such that \(|f(z)| \leq |z|^{n}M\) for \(|z|\) sufficiently large, and \(M&gt;0\). Then \(f\) is a polynomial of degree at most \(n\).<br>
+
+</p><p>Proof</p><p></p><ol><li>&nbsp;Let \(C\) be the circle \(|z-z_{0}|=r\) and \(f\) be analytic inside and on \(C\). From the statement of Cauchy's Integral Formula for derivatives, we have that the \(k\)th derivative of \(f(z)\) at \(z_{0}\) is given by \[f^{(k)}(z_{0})=\frac{k!}{2\pi i}\oint_{C}\frac{f(z)}{(z-z_{0})^{k+1}}dz.\]</li><li>&nbsp; We now have that \(f^{(k)}(z_{0}) \leq \frac{k!}{2\pi}\oint_{C}\left|\frac{f(z)}{(z-z_{0})^{k+1}}\right| |dz|,\)</li><li>&nbsp; &nbsp;From the hypothesis, \(f^{(k)}(z_{0}) \leq \frac{k!}{2\pi}\oint_{C}\frac{|z|^{n}M}{r^{k+1}} |dz|,\)</li><li>&nbsp; &nbsp;Since \(z\) is a point inside \(C\), \(|z|&lt;(r+|z_{0}|)\) so that \(f^{(k)}(z_{0}) \leq \frac{k!}{2\pi}\frac{(r+|z_{0}|)^{n}M}{r^{k+1}}\oint_{C} |dz| \)</li><li>&nbsp; &nbsp;Evaluating the arc-length of the circle, \(f^{(k)}(z_{0}) \leq \frac{k!M (1+|z_{0}|/r)^{n}r^{n-k-1}}{2\pi}(2\pi r)=k!M(1+|z_{0}|/r)^{n}r^{n-k}\)</li><li>&nbsp; If \(k&gt;n\) then \(f^{(k)}(z_{0}) \to 0\) as \(r\to\infty\) and since \(z_o\) is abitrary, which implies that \(f(z)\) is a&nbsp; polynomial of degree at most \(n\) .</li></ol><p><b>Attempt the following questions.</b></p>
+
+<p></p><p>a) Let \(f\) be analytic but not entire. Which statements apply?&nbsp;&nbsp;[[input:ans3]] [[validation:ans3]][[feedback:prt3]]</p><p>
+
+<p></p><p>b) Suppose the function was analytic and bounded, but not entire. Which step would fail in the proof?<br>
+Hint: Try to go through the proof with \(f\) being an appropriate choice from the functions above.<br>
+[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+
+<p>c) Suppose the function was entire, \(|f(z)| \leq |z|^{n}M\) for \(|z|\) sufficiently large does not hold. Which step would fail in the proof?<br>
+Hint: Try to go through the proof with \(f\) being an appropriate choice from the functions above.<br>
+[[input:ans28]] [[validation:ans28]][[feedback:prt12]]</p>
+
+<p>d)&nbsp; Now consider the change \(|f(z)| \leq M\)&nbsp; instead of&nbsp;that \(|f(z)| \leq |z|^{n}M\) in the statement of the theorem. What does this mean about the function \(f\)?&nbsp;&nbsp;[[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p><p><br></p><p><br></p><p><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>a) <b>rational functions are examples</b> and  <b>it is not bounded</b> apply when \(f\)
+  is analytic but not entire</p>
+<p>b) In step 6, we need \(r\to\infty\) and this can only be achieved if the function is entire i.e., \(f\) being entire means that it is analytic inside a circle of infinite radius.</p>
+<p>c) If the function was entire, \(|f(z)| \leq |z|^{n}M\) for \(|z|\) sufficiently large does not hold. <b> step 3</b> would fail in the proof.<br>
+<p>d) The main change is on the degree of \(|z|\) in the statement of the theorem. The degree being \(n\) implies \(f\) is a polynomial of degree at most \(n\) as the proof shows. Now if \(n=0\), the degree of the polynomial is at most 0. which means \(f\) is a constant!</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ta1: 6;
+ta2: random_permutation([["it is not a polynomial", false],[ "it is a polynomial of degree 0", true],[ "it is a constant function", true],["it is not entire", false],["it is not analytic", false]]);
+ta3: random_permutation([["it is not polynomial", false],[ "it is not bounded", true],[ "it is continuous in the complex plane", false],["it is bounded in the complex plane", false],["rational functions are examples", true]]);
+ta_notbounded: 3;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Consequences of an entire function being bounded</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Salvatore Mercuri</p>
+<p id="description">This question requires the student to understand Liouville's Theorem, apply it to analytic functions, and identify the implications of variations in function properties, providing insights into the behavior of entire functions under different conditions.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>checkbox</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans28</name>
+      <type>algebraic</type>
+      <tans>ta_notbounded</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>checkbox</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt12</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans28</sans>
+        <tans>ta_notbounded</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt12-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt12-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta3)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1873753305</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>mcq_correct(ta2)</value>
+      </testinput>
+      <testinput>
+        <name>ans28</name>
+        <value>ta_notbounded</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>mcq_correct(ta3)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt12</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt12-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

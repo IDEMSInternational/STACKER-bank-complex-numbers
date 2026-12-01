@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Understanding Liouville's Theorem and Its Proof</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Below is a statement of Liouville's theorem, and a proof. Fill in the gaps in the proof below.</p>
+<p><em>Notes: you can type \(|z|\) as <code>abs(z)</code> and \(z_0\) as <code>z_0</code>.</p>
+<p><b>Liouville's Theorem:</b> Suppose \(f\) is an entire function such that \(|f(z)|\leq|z|^{n}M\) for \(|z|\) sufficiently large. </p>
+<p>Then \(f\) is a polynomial of degree at most \(n\).</p>
+<p><b>Proof:</b> Let C be the circle of radius \(r\) around \(z_0\). Then applying Cauchy's Integral Formula for derivatives gives: </p>
+<br>\(\displaystyle |f^{(k)}(z_{0}) | = |\frac{k!}{2\pi i}\oint_{C}\)[[input:ans1]] \(dz  | \) [[validation:ans1]]  [[feedback:prt1]]  
+<br>\( \displaystyle \qquad \leq \frac{k!}{2\pi}\oint_{C}\left|\frac{f(z)}{(z-z_{0})^{k+1}}\right| dz \) &nbsp; (by the [[input:ans2]])[[validation:ans2]][[feedback:prt2]]
+Then, for \(|z|\) sufficiently large, we obtain:
+<br>\( \displaystyle |f^{(k)}(z_{0}) |   \leq \frac{k!}{2\pi}  \frac{1}{r^{k+1}} \oint_{C}\) [[input:ans3]] \( dz \)  [[validation:ans3]]  &nbsp; (by the assumed bound on \(|f(z)|\) and the definition of \(C\)) [[feedback:prt3]]  
+<br>\(\displaystyle \qquad \qquad  \leq \frac{k!}{2\pi}\frac{(r+|z_0|)^{n}M}{r^{k+1}}\oint_{C} dz \) &nbsp; (we can bound \(|z| \leq (r+|z_0|) \) because we are integrating over \(C\))
+<br> \( \qquad \qquad = \) [[input:ans4]] [[validation:ans4]]  (using that the contour integral \( \oint_{C} |dz| \) is just the arc-length of the circle \(C\))  [[feedback:prt4]] 
+<br>If \(k>n\) then the right hand side tends to zero as \(r\to\infty\), so all derivatives of degree \(k > n\) are \(0\).
+<br>This holds for any choice of \(z_0\). Thus \(f\) is a polynomial of degree at most \(n\).]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>Let's fill in the gaps in the proof step by step:</p>
+
+<p>Liouville's Theorem: Suppose \(f\) is an entire function such that \(|f(z)|\leq|z|^{n}M\) for \(|z|\) sufficiently large. Then \(f\) is a polynomial of degree at most \(n\).</p>
+
+
+<p><b>Proof:</b> Let C be the circle of radius \(r\) around \(z_0\). Then applying Cauchy's Integral Formula for derivatives gives:</p>
+
+<p>\( \begin{align}
+\displaystyle \left|f^{(k)}(z_{0}) \right| & = \left| \frac{k!}{2\pi i} \oint_{C} {f\left(z\right)\,{\left(z-{z}_{0}\right)}^{-k-1}}dz \right| \\
+
+& \leq \frac{k!}{2\pi}\oint_{C}\left|\frac{f(z)}{(z-z_{0})^{k+1}}\right| dz \text{ (by the triangle inequality)}
+\end{align}\) </p>
+
+<p>Then, for \(|z|\) sufficiently large, we obtain:</p>
+
+<p>\( \begin{align}
+ |f^{(k)}(z_{0}) | & \leq \frac{k!}{2\pi}\oint_{C} M\,\frac{| z|^{n}}{r^{k+1}} dz    \text{ (by the assumed bound on }  |f(z)| \text{ and the definition of } C )\\
+& \leq \frac{k!}{2\pi}\frac{(r+|z_0|)^{n}M}{r^{k+1}}\oint_{C} dz  \text{ (we can bound } |z| \leq (r+|z_0|) \text{ because we are integrating over } C )\\
+& = {@ta4@}  \text{ (using that the contour integral } \oint_{C} |dz| \text{ is just the arc-length of the circle } C)\\
+\end{align}\)</p>
+<p>If \(k>n\) then the right hand side tends to zero as \(r\to\infty\), so all derivatives of degree \(k > n\) are 0.</p>
+<p>This holds for any choice of \(z_0\). Thus \(f\) is a polynomial of degree at most \(n\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ta1: f(z)/(z-z_0)^(k+1);
+ta2: random_permutation([[0,false,"induction hypothesis"],[1,true,"triangle inequalities"],[2,false,"Cauchy-Riemann inequality"],[3,false,"Cauchy Integral theorem"],[4,false,"assumption on boundedness"]]);
+correct_ta2: mcq_correct(ta2);
+ta3: abs(z)^n*M;
+ta4: k!*M*((r+|z_0|)^n)/(r^k);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>This question doesn't require randomization</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to complete the proof of Liouville's Theorem by filling in the gaps, demonstrating a solid grasp of complex analysis concepts like Cauchy's Integral Formula and contour integration.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans2]</sans>
+        <tans>correct_ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2121805564</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta2))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
